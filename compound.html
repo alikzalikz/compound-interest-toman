@@ -9,6 +9,10 @@
 input,select{font-family:Vazirmatn,Tahoma,sans-serif;font-variant-numeric:tabular-nums}input{unicode-bidi:isolate}
 .compoundSummary{padding:7px 10px 9px;border:1px solid var(--line);border-radius:8px;background:var(--field)}.compoundSummary small:not(:last-child){display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}.compoundSummary strong{color:var(--mint);unicode-bidi:isolate;overflow-wrap:anywhere}.compoundGuide{margin-top:7px}.compoundGuide summary{font-size:12px;color:var(--mint);padding:4px 0}.compoundGuide small{margin-top:7px}.compoundGuide table{font-size:11px;margin-top:8px}.compoundGuide th,.compoundGuide td{padding:6px}.compoundGuide tr.selected{background:#20332a;color:var(--mint)}.split{display:block;color:var(--muted);padding:6px 0 0}
 .iconButton{min-height:36px;width:42px;padding:5px 6px;display:grid;place-items:center;gap:0;color:var(--muted);background:transparent}.iconButton span{font-size:21px;line-height:16px}.iconButton em{font-style:normal;font-size:9px;line-height:10px}.iconButton:hover{color:var(--mint)}.exportMenu{position:relative}.exportMenu summary{list-style:none;min-height:36px;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--mint);background:var(--field);font-size:12px}.exportMenu summary::-webkit-details-marker{display:none}.downloadIcon{font-size:20px;line-height:14px}.exportPopover{position:absolute;z-index:10;top:calc(100% + 7px);right:0;width:180px;padding:6px;border:1px solid var(--line);border-radius:10px;background:#111a17;box-shadow:0 12px 30px #0008}.exportPopover button{width:100%;min-height:38px;border:0;text-align:right;background:transparent;color:var(--ink);font-size:12px;display:flex;align-items:center;gap:8px}.exportPopover button:hover{background:#20332a;color:var(--mint)}.exportPopover button span{width:18px;text-align:center;color:var(--mint);font-size:18px}.exporting{display:none!important}.exportReport{width:1400px;margin:0 auto;padding:42px;background:#101614;color:#eff5ef;font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl}.exportReport *{box-sizing:border-box}.exportReport .exportTop{display:flex;align-items:end;justify-content:space-between;border-bottom:1px solid #35443d;padding-bottom:24px;margin-bottom:22px}.exportReport h1{font-size:42px;margin:0;color:#eff5ef}.exportReport h2{font-size:20px;margin:0 0 8px;color:#89eab5}.exportReport p,.exportReport small{color:#aabbb1}.exportReport .exportMeta{text-align:left;direction:rtl;font-size:13px;line-height:2}.exportReport .exportGrid{display:grid;grid-template-columns:360px 1fr;gap:18px;align-items:start}.exportReport .exportCard{background:#17201d;border:1px solid #35443d;border-radius:14px;padding:18px;break-inside:avoid}.exportReport .exportSettings{display:grid;gap:11px}.exportReport .exportSetting{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #2a3832;padding-bottom:8px;font-size:13px}.exportReport .exportSetting b{color:#eff5ef;font-weight:600;max-width:190px;text-align:left;direction:ltr;overflow-wrap:anywhere}.exportReport .exportStats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.exportReport .exportStat{background:#17201d;border:1px solid #35443d;border-radius:12px;padding:14px}.exportReport .exportStat label{display:block;color:#aabbb1;font-size:12px;margin-bottom:8px}.exportReport .exportStat strong{display:block;color:#89eab5;font-size:20px;direction:ltr;text-align:right}.exportReport .exportChart{margin-bottom:18px}.exportReport .exportChart svg{display:block;width:100%;height:auto;background:#111a17;border-radius:10px}.exportLegend{display:flex;flex-wrap:wrap;gap:14px;margin:6px 0 12px;color:#aabbb1;font-size:11px}.exportLegend span{display:inline-flex;align-items:center;gap:5px}.exportLegend i{display:inline-block;width:18px;height:3px;border-radius:3px}.exportReport .exportTable{width:100%;border-collapse:collapse;font-size:12px}.exportReport .exportTable th,.exportReport .exportTable td{padding:9px 8px;border-bottom:1px solid #35443d;text-align:right;white-space:nowrap}.exportReport .exportTable th{color:#aabbb1;background:#111a17}.exportReport .exportTable tr:last-child{background:#20332a;color:#89eab5}.exportReport .exportHelp{line-height:2;font-size:12px}.exportReport .exportHelp p{margin:0 0 10px}.exportReport .exportFooter{border-top:1px solid #35443d;margin-top:22px;padding-top:14px;color:#aabbb1;font-size:11px}.social{display:flex;align-items:center;gap:4px;direction:ltr}.social a{display:grid;place-items:center;width:34px;height:40px;color:var(--muted)}.social a:hover,.social a:focus-visible{color:var(--mint)}.social .live{direction:rtl;margin-left:8px}@media print{body>*:not(.exportReport){display:none!important}.exportReport{display:block!important;width:100%;margin:0;padding:24px;background:#101614!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.exportReport .exportGrid{grid-template-columns:300px 1fr}.exportReport .exportStats{grid-template-columns:repeat(2,1fr)}.exportReport .exportChart{break-inside:avoid}.exportReport .exportTable{font-size:10px}}
+.exportReport h1{letter-spacing:normal;line-height:1.55;white-space:nowrap;word-break:normal}
+.exportReport .exportChart svg{direction:ltr;aspect-ratio:900 / 326}
+.exportReport .exportChart svg text{font-size:14px;letter-spacing:normal}
+.exportReport .exportChart svg .year-grid{stroke:#2b3a34;stroke-width:1}
 </style>
 <script src="assets/html2canvas.min.js"></script><script src="assets/jspdf.umd.min.js"></script>
 </head>
@@ -178,9 +182,9 @@ function renderLegend(){
     return button;
   }));
 }
-function draw(){
+function draw(svg=$('plot'), report=false){
   if(!rows.length)return;
-  const svg=$('plot'), w=svg.clientWidth||600,h=svg.clientHeight||330,left=w<400?68:86,right=15,top=18,bottom=h-38;
+  const w=report?900:svg.clientWidth||600,h=report?326:svg.clientHeight||330,left=report?121:w<400?68:86,right=report?27:15,top=18,bottom=h-(report?54:38);
   const shown=activeSeries.filter(([key])=>!muted.has(key));
   let scale=0; for(const row of rows)for(const [key] of shown)scale=Math.max(scale,Math.abs(row[key]));scale=scale||1;
   let lo=0,hi=0; for(const row of rows)for(const [key] of shown){const z=row[key]/scale;lo=Math.min(lo,z);hi=Math.max(hi,z);}if(lo===hi)hi=1;
@@ -195,13 +199,19 @@ function draw(){
   if(lo<0&&hi>0)parts.push(`<line class="zero" x1="${left}" x2="${w-right}" y1="${y(0)}" y2="${y(0)}"/>`);
   const tickCount=w<450?4:7,tickStep=Math.max(1,Math.ceil(end/tickCount)),ticks=[0];
   for(let t=tickStep;t<end;t+=tickStep)if(x(end)-x(t)>38)ticks.push(t);ticks.push(end);
-  for(const t of ticks)parts.push(`<text x="${x(t)}" y="${bottom+19}" text-anchor="${t===end?'end':'middle'}">${yearText(t)}</text>`);
-  parts.push(`<text x="${left+(w-left-right)/2}" y="${h-2}" text-anchor="middle">سال</text>`);
+  for(const t of ticks){
+    const X=x(t);
+    if(report)parts.push(`<line class="year-grid" x1="${X}" x2="${X}" y1="${top}" y2="${bottom}"/>`);
+    parts.push(`<text x="${X}" y="${bottom+19}" text-anchor="${report||t!==end?'middle':'end'}">${yearText(t)}</text>`);
+  }
+  parts.push(`<text x="${left+(w-left-right)/2}" y="${h-(report?9:2)}" text-anchor="middle">سال</text>`);
   for(const [key,,color] of shown){
     const points=rows.map(row=>`${x(row.year).toFixed(2)},${y(row[key]).toFixed(2)}`).join(' ');
     parts.push(`<polyline points="${points}" fill="none" stroke="${color}" stroke-width="${key==='base'?3:1.7}" ${key==='paid'?'stroke-dasharray="6 4"':''} stroke-linejoin="round"/>`);
   }
-  svg.innerHTML=parts.join('')+'<g id="marker"></g>';
+  svg.innerHTML=parts.join('');
+  if(report)return;
+  svg.insertAdjacentHTML('beforeend','<g id="marker"></g>');
   locate=(index)=>{
     const tooltip=$('tip'), marker=$('marker');focusIndex=index;
     if(index<0){tooltip.hidden=true;marker.replaceChildren();return;}
@@ -233,10 +243,13 @@ function buildExportReport(){
   const settingsRows=[['سرمایه اولیه',val('principal')+' تومان'],['واریز/برداشت ماهانه',val('monthly')+' تومان'],['رشد سالانه جریان نقدی',val('cashGrowth')+'٪'],['مدت سرمایه‌گذاری',val('years')+' سال'],['نرخ سود سالانه',val('rate')+'٪'],['دامنه سناریو',val('delta')+' واحد درصد'],['مرکب‌شدن',$('frequency')?.selectedOptions[0]?.textContent||'—'],['تورم',$('mode')?.value==='manual'?'دستی سال‌به‌سال':val('fixed')+'٪ ثابت']];
   const statRows=[['موجودی نهایی اسمی',val('nominal')],['قدرت خرید نهایی',val('real')],['خالص آورده',val('paid')],['سود یا زیان اسمی',val('profit')]];
   const table=$('tableBody')?.closest('table');
-  report.innerHTML=`<div class="exportTop"><div><div class="eyebrow">ماشین‌حساب سرمایه‌گذاری / تومان</div><h1>گزارش سود مرکب</h1><p>رشد سرمایه، قدرت خرید و سناریوهای بازده</p></div><div class="exportMeta">${$('span')?.textContent||''}<br>تاریخ تولید: ${new Intl.DateTimeFormat('fa-IR').format(new Date())}</div></div><div class="exportStats">${statRows.map(x=>`<div class="exportStat"><label>${x[0]}</label><strong>${x[1]}</strong><small>تومان</small></div>`).join('')}</div><div class="exportGrid"><aside class="exportCard"><h2>تنظیمات</h2><div class="exportSettings">${settingsRows.map(x=>`<div class="exportSetting"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div><div class="exportFooter">مالیات و کارمزد در این مدل لحاظ نشده‌اند.</div></aside><div><div class="exportCard exportChart"><h2>مسیر رشد سرمایه</h2><div class="exportLegend">${activeSeries.filter(([key])=>!muted.has(key)).map(([key,label,color])=>`<span><i style="background:${color}"></i>${label}</span>`).join('')}</div>${$('plot')?.outerHTML||''}</div><div class="exportCard"><h2>جدول سال‌به‌سال</h2>${table?table.outerHTML.replace('<table','<table class="exportTable"'):'<p>جدول در دسترس نیست.</p>'}</div></div></div><div class="exportCard exportHelp"><h2>توضیح</h2><p>موجودی اسمی ارزش محاسبه‌شده در پایان دوره است. قدرت خرید، ارزش همان موجودی را با تعدیل تورم به تومان امروز نشان می‌دهد.</p><p>خالص آورده شامل سرمایه اولیه و جریان‌های نقدی ثبت‌شده است؛ سود یا زیان اسمی اختلاف موجودی نهایی با خالص آورده است.</p></div><div class="exportFooter">گزارش تولیدشده توسط ماشین‌حساب سود مرکب به تومان · GitHub: alikzalikz</div>`;
+  report.innerHTML=`<div class="exportTop"><div><div class="eyebrow">ماشین‌حساب سرمایه‌گذاری / تومان</div><h1>گزارش سود مرکب</h1><p>رشد سرمایه، قدرت خرید و سناریوهای بازده</p></div><div class="exportMeta">${$('span')?.textContent||''}<br>تاریخ تولید: ${new Intl.DateTimeFormat('fa-IR').format(new Date())}</div></div><div class="exportStats">${statRows.map(x=>`<div class="exportStat"><label>${x[0]}</label><strong>${x[1]}</strong><small>تومان</small></div>`).join('')}</div><div class="exportGrid"><aside class="exportCard"><h2>تنظیمات</h2><div class="exportSettings">${settingsRows.map(x=>`<div class="exportSetting"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div><div class="exportFooter">مالیات و کارمزد در این مدل لحاظ نشده‌اند.</div></aside><div><div class="exportCard exportChart"><h2>مسیر رشد سرمایه</h2><div class="exportLegend">${activeSeries.filter(([key])=>!muted.has(key)).map(([key,label,color])=>`<span><i style="background:${key==='paid'?`repeating-linear-gradient(90deg,${color} 0 5px,transparent 5px 8px)`:color}"></i>${label}</span>`).join('')}</div>${$('plot')?.outerHTML||''}</div><div class="exportCard"><h2>جدول سال‌به‌سال</h2>${table?table.outerHTML.replace('<table','<table class="exportTable"'):'<p>جدول در دسترس نیست.</p>'}</div></div></div><div class="exportCard exportHelp"><h2>توضیح</h2><p>موجودی اسمی ارزش محاسبه‌شده در پایان دوره است. قدرت خرید، ارزش همان موجودی را با تعدیل تورم به تومان امروز نشان می‌دهد.</p><p>خالص آورده شامل سرمایه اولیه و جریان‌های نقدی ثبت‌شده است؛ سود یا زیان اسمی اختلاف موجودی نهایی با خالص آورده است.</p></div><div class="exportFooter">گزارش تولیدشده توسط ماشین‌حساب سود مرکب به تومان · GitHub: alikzalikz</div>`;
+  const plot=report.querySelector('.exportChart svg');
+  plot.removeAttribute('id');plot.removeAttribute('tabindex');plot.setAttribute('direction','ltr');
+  draw(plot,true);
   return report;
 }
-function exportSnapshot(kind){
+async function exportSnapshot(kind){
   const target=buildExportReport(), old=document.title, menu=document.querySelector('.exportMenu');
   document.title='گزارش سود مرکب · تومان'; if(menu)menu.open=false;
   target.style.display='block';
@@ -290,6 +303,6 @@ settings.addEventListener('compositionend',onEntry);
 settings.addEventListener('focusout',e=>{if(e.target instanceof HTMLInputElement)formatInput(e.target);});
 settings.addEventListener('submit',e=>{e.preventDefault();update();});
 settings.addEventListener('reset',()=>{manualValues.clear();muted.clear();$('manual').replaceChildren();$('data').open=false;requestAnimationFrame(update);});
-new ResizeObserver(draw).observe($('plotWrap'));
+new ResizeObserver(()=>draw()).observe($('plotWrap'));
 update();
 </script></body></html>
