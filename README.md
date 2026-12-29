@@ -4,8 +4,8 @@
 <p><strong>آخرش چند تومن داری؟ باهاش چی می‌تونی بخری؟</strong></p>
 <p>رشد سرمایه و قدرت خریدش رو کنار هم ببین؛ با واریز یا برداشت ماهانه، نرخ سود دلخواه و تورم هر سال.</p>
 <p><a href="https://alikzalikz.github.io/compound-interest-toman/"><strong>باز کردن پنل آنلاین</strong></a></p>
-<video controls preload="metadata" width="880" poster="docs/media/walkthrough-preview.jpg" src="https://alikzalikz.github.io/compound-interest-toman/docs/media/walkthrough.mp4">
-  مرورگر شما پخش ویدیو را پشتیبانی نمی‌کند. <a href="https://alikzalikz.github.io/compound-interest-toman/docs/media/walkthrough.mp4">دانلود ویدیو</a>
+<video controls preload="metadata" width="880" poster="docs/media/walkthrough-preview.jpg" src="https://github.com/user-attachments/assets/9ce29921-b33f-4979-8d9f-0c9ee4d185b2">
+  مرورگر شما پخش ویدیو را پشتیبانی نمی‌کند. <a href="https://github.com/user-attachments/assets/9ce29921-b33f-4979-8d9f-0c9ee4d185b2">دانلود ویدیو</a>
 </video>
 
 </div>
