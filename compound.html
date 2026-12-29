@@ -245,20 +245,15 @@ function exportSnapshot(kind){
   html2canvas(target,{backgroundColor:'#101614',scale:1.35,useCORS:true,logging:false,foreignObjectRendering:false,removeContainer:true,windowWidth:1400,windowHeight:target.scrollHeight}).then(canvas=>{
     if(kind==='pdf'){
       if(!window.jspdf?.jsPDF){done();return}
-      const {jsPDF}=window.jspdf, pageW=297, pageH=210, margin=8;
-      const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true});
-      const pagePx=Math.floor(canvas.width*((pageW-margin*2)/pageW));
-      const pageHeightPx=Math.max(1,Math.floor(pagePx*pageH/pageW));
-      const pages=Math.ceil(canvas.height/pageHeightPx);
-      for(let i=0;i<pages;i++){
-        if(i)pdf.addPage();
-        const slice=document.createElement('canvas');slice.width=canvas.width;slice.height=Math.min(pageHeightPx,canvas.height-i*pageHeightPx);
-        slice.getContext('2d').drawImage(canvas,0,i*pageHeightPx,canvas.width,slice.height,0,0,slice.width,slice.height);
-        const h=pageW*(slice.height/slice.width);
-        pdf.addImage(slice.toDataURL('image/jpeg',.94),'JPEG',margin,margin,pageW-margin*2,h,'page'+i,'FAST');
-      }
+      const {jsPDF}=window.jspdf;
+      const {width,height}=canvas;
+      // Keep the entire report on one page, within jsPDF's 14,400 pt page limit.
+      const scale=Math.min(.75,14400/Math.max(width,height));
+      const pageW=width*scale,pageH=height*scale;
+      const pdf=new jsPDF({orientation:width>height?'landscape':'portrait',unit:'pt',format:[pageW,pageH],compress:true});
+      pdf.addImage(canvas.toDataURL('image/png'),'PNG',0,0,pageW,pageH,undefined,'FAST');
       pdf.setProperties({title:'گزارش سود مرکب به تومان',subject:'گزارش سناریوی سرمایه‌گذاری',author:'ماشین‌حساب سود مرکب'});
-      pdf.save('گزارش-سود-مرکب-تومان.pdf');done();return;
+      download(pdf.output('blob'),'application/pdf','گزارش-سود-مرکب-تومان.pdf');done();return;
     }
     canvas.toBlob(blob=>{const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='گزارش-سود-مرکب-تومان.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);done()},'image/png');
   }).catch(()=>done());
