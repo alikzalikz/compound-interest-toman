@@ -54,7 +54,11 @@ input,select{font-family:Vazirmatn,Tahoma,sans-serif;font-variant-numeric:tabula
 <p><b>خالص آورده:</b> سرمایه اولیه به‌اضافهٔ واریزها و منهای برداشت‌ها. <b>سود یا زیان اسمی:</b> اختلاف موجودی اسمی با خالص آورده. نرخ‌های پایین‌تر و بالاتر لزوماً به موجودی کمتر و بیشتر منجر نمی‌شوند.</p>
 <p>مالیات، کارمزد و محدودیت موجودی لحاظ نشده‌اند. برای خوانایی، تومان‌ها گرد می‌شوند؛ خروجی CSV اعداد محاسبه‌شده را بدون گردکردن نمایشی دارد. اگر نتیجه بیرون از ظرفیت عددی مرورگر باشد، خطا نمایش داده می‌شود. <a href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator" rel="noopener" target="_blank">مرجع امکانات: Investor.gov</a></p>
 </div></details>
-</div></div></main>
+</div></div>
+<footer style="display:flex;justify-content:center;gap:24px;padding-top:24px;font-size:14px">
+<a href="https://github.com/alikzalikz" target="_blank" rel="noopener noreferrer">GitHub · alikzalikz</a>
+<a href="https://www.linkedin.com/in/alikz-work" target="_blank" rel="noopener noreferrer">LinkedIn · alikz-work</a>
+</footer></main>
 <script id="engine">
 const ungroup=value=>value.replace(/[٬,\s]/g,'');
 const asciiDigits=value=>value.replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)%16));
@@ -81,23 +85,21 @@ function model(p,m,n,r,d,f,inflation,cashGrowth=0){
     if(q>0)return q**h;
     return q**whole*(1+(q-1)*part);
   };
-  let balances=rates.map(()=>p), priceIndex=1;
+  let balances=rates.map(()=>p), priceIndex=1, paid=p;
   const rows=[{year:0,base:p,low:p,high:p,real:p,paid:p,profit:0,inflation:null}];
   for(let i=0;i<inflation.length;i++){
     const t=Math.min(1,n-i), months=Math.floor(t*12+1e-12);
+    const monthlyCash=m===0?0:valid(m*(1+cashGrowth/100)**i);
     balances=rates.map((rate,j)=>{
       const q=valid(1+valid(rate)/100/f);
       let b=balances[j]===0?0:balances[j]*factor(q,t);
       if(m!==0)for(let k=1;k<=months;k++){
-        const monthlyCash=m*(1+cashGrowth/100)**i;
         b+=monthlyCash*factor(q,Math.max(0,t-k/12));
       }
       return valid(b);
     });
     const [base,low,high]=balances;
-    const g=1+cashGrowth/100;
-    const prior=(Math.abs(g-1)<1e-14?i:(g**i-1)/(g-1));
-    const paid=valid(p+m*12*(prior+t*g**i));
+    paid=valid(paid+monthlyCash*months);
     priceIndex=valid(priceIndex*(1+inflation[i]/100)**t);
     if(priceIndex===0)throw new Error('شاخص تجمعی تورم از ظرفیت عددی مرورگر خارج است.');
     rows.push({year:Math.min(i+1,n),base,low,high,real:valid(base/priceIndex),paid,profit:valid(base-paid),inflation:inflation[i]});

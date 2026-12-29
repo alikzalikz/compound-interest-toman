@@ -8,6 +8,8 @@ for(const [raw,formatted] of [['1234567890','۱٬۲۳۴٬۵۶۷٬۸۹۰'],['-001
   assert.equal(c.parse(formatted)||0,c.parse(raw)||0);
 }
 const end=(...a)=>c.model(...a).at(-1);
+assert.equal(end(0,-100,1.5,0,0,1,[0,0],20).paid,-1920);
+assert.equal(end(0,100,1.08,0,0,1,[0,0],20).profit,0);
 const fixedCash=c.model(0,100,2,0,0,1,[0,0],0).at(-1).paid;
 const growingCash=c.model(0,100,2,0,0,1,[0,0],10).at(-1).paid;
 assert.equal(fixedCash,2400);
@@ -33,7 +35,7 @@ near(end(100,0,2,-250,0,1,[0,0]).base,225);
 near(end(100,0,.5,-250,0,1,[0]).base,-25);
 near(end(100,0,.5,-100,0,1,[0]).base,50);
 near(end(100,10,1,12,3,12,[0]).base,100*1.01**12+10*(1.01**12-1)/.01);
-near(end(100,10,1.08,0,0,1,[0,0]).paid,229.6);
+near(end(100,10,1.08,0,0,1,[0,0]).paid,220);
 near(end(100,0,1,1e100,0,1,[0]).base/1e100,1);
 assert.throws(()=>end(100,0,5,1e300,0,1,[0,0,0,0,0]));
 assert.throws(()=>end(100,0,1,30,0,1,[-100]));
