@@ -8,7 +8,7 @@ assert.ok(!html.includes('id="svgDownload"'),'SVG export should be removed');
 assert.ok(html.includes('id="pngDownload"')&&html.includes('id="pdfDownload"'),'PNG and PDF exports must exist');
 const code=html.match(/<script id="engine">([\s\S]*?)<\/script>/)[1];
 const c=vm.runInNewContext(code+'\n;({model, parse, formatEntry, compoundingRates, exportFilename})');
-for(const type of ['csv','png','pdf'])assert.equal(c.exportFilename(type,new Date(2026,0,2,3,4,5)),`compound-2026-01-02-03-04-05.${type}`);
+for(const type of ['csv','png','pdf'])assert.equal(c.exportFilename(type,new Date(2026,0,2,3,4,5)),`tokab-2026-01-02-03-04-05.${type}`);
 for(const [raw,formatted] of [['1234567890','۱٬۲۳۴٬۵۶۷٬۸۹۰'],['-001234.50','−۰۰۱٬۲۳۴٫۵۰'],['١٢٣٤.','۱٬۲۳۴٫'],['-','−'],['1.5e-2','۱٫۵e−۲'],['1,234','۱٬۲۳۴'],['۱۲۳٫۵۰','۱۲۳٫۵۰']]){
   assert.equal(c.formatEntry(raw),formatted);
   assert.equal(c.parse(formatted)||0,c.parse(raw)||0);

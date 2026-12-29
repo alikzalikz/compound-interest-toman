@@ -3,7 +3,7 @@
 <h1>ماشین‌حساب سود مرکب به تومان</h1>
 <p><strong>آخرش چند تومن داری؟ باهاش چی می‌تونی بخری؟</strong></p>
 <p>رشد سرمایه و قدرت خریدش رو کنار هم ببین؛ با واریز یا برداشت ماهانه، نرخ سود دلخواه و تورم هر سال.</p>
-<p><a href="https://alikzalikz.github.io/compound-interest-toman/"><strong>باز کردن پنل آنلاین</strong></a></p>
+<p><a href="https://alikzalikz.github.io/tokab/"><strong>باز کردن پنل آنلاین</strong></a></p>
 <video controls preload="metadata" width="880" poster="docs/media/walkthrough-preview.jpg" src="https://github.com/user-attachments/assets/9ce29921-b33f-4979-8d9f-0c9ee4d185b2">
   مرورگر شما پخش ویدیو را پشتیبانی نمی‌کند. <a href="https://github.com/user-attachments/assets/9ce29921-b33f-4979-8d9f-0c9ee4d185b2">دانلود ویدیو</a>
 </video>
@@ -28,10 +28,10 @@
 
 ## اجرا و تست
 
-- **آنلاین:** [پنل روی GitHub Pages](https://alikzalikz.github.io/compound-interest-toman/)
+- **آنلاین:** [پنل روی GitHub Pages](https://alikzalikz.github.io/tokab/)
 - **آفلاین:** [`index.html`](index.html) رو دانلود کن و مستقیم تو مرورگر بازش کن. نصب، حساب کاربری یا کتابخانهٔ خارجی لازم نیست؛ عددهای ورودی به سرور ارسال نمی‌شن.
 - **تست محاسبات:** `node check.cjs`
 
 > این ابزار شبیه‌ساز سناریوست، نه پیش‌بینی بازده. مالیات و کارمزد در مدل لحاظ نمی‌شن.
 
-اگر سناریویی داری که دوست داری پنل حسابش کنه، [توی Issues مطرحش کن](https://github.com/alikzalikz/compound-interest-toman/issues/new).
+اگر سناریویی داری که دوست داری پنل حسابش کنه، [توی Issues مطرحش کن](https://github.com/alikzalikz/tokab/issues/new).
