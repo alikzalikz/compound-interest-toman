@@ -4,6 +4,8 @@ const html=readHtml('index.html');
 assert.ok(html===readHtml('compound.html'),'offline copy differs from the published entry');
 const frequencyOptions=html.match(/<select id="frequency"[^>]*>(.*?)<\/select>/s)[1];
 assert.deepEqual([...frequencyOptions.matchAll(/<option value="(\d+)" selected>/g)].map(m=>m[1]),['1'],'default compounding must be annual');
+assert.ok(!html.includes('id="svgDownload"'),'SVG export should be removed');
+assert.ok(html.includes('id="pngDownload"')&&html.includes('id="pdfDownload"'),'PNG and PDF exports must exist');
 const code=html.match(/<script id="engine">([\s\S]*?)<\/script>/)[1];
 const c=vm.runInNewContext(code+'\n;({model, parse, formatEntry, compoundingRates})');
 for(const [raw,formatted] of [['1234567890','۱٬۲۳۴٬۵۶۷٬۸۹۰'],['-001234.50','−۰۰۱٬۲۳۴٫۵۰'],['١٢٣٤.','۱٬۲۳۴٫'],['-','−'],['1.5e-2','۱٫۵e−۲'],['1,234','۱٬۲۳۴'],['۱۲۳٫۵۰','۱۲۳٫۵۰']]){
