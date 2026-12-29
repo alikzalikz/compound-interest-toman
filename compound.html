@@ -242,7 +242,7 @@ function exportSnapshot(kind){
   target.style.display='block';
   const done=()=>{target.style.display='none';document.title=old};
   if(!window.html2canvas){done();return}
-  html2canvas(target,{backgroundColor:'#101614',scale:2,useCORS:true,logging:false,foreignObjectRendering:true,windowWidth:1400,windowHeight:target.scrollHeight}).then(canvas=>{
+  html2canvas(target,{backgroundColor:'#101614',scale:1.35,useCORS:true,logging:false,foreignObjectRendering:false,removeContainer:true,windowWidth:1400,windowHeight:target.scrollHeight}).then(canvas=>{
     if(kind==='pdf'){
       if(!window.jspdf?.jsPDF){done();return}
       const {jsPDF}=window.jspdf, pageW=297, pageH=210, margin=8;
