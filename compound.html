@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سود مرکب | ماشین‌حساب تومان</title>
+<style>
+:root{color-scheme:dark;--bg:#101614;--panel:#17201d;--field:#111a17;--line:#35443d;--ink:#eff5ef;--muted:#aabbb1;--mint:#89eab5;--amber:#f5ce87;--radius:16px;font-family:Vazirmatn,Tahoma,sans-serif;font-size:15px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}main{max-width:1450px;margin:auto;padding:28px clamp(14px,3vw,48px) 48px}header{display:flex;align-items:end;justify-content:space-between;gap:12px;padding:8px 0 22px;border-bottom:1px solid var(--line);margin-bottom:20px}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,47px);letter-spacing:-.04em}h2{font-size:17px}.eyebrow{color:var(--mint);font-size:12px;font-weight:bold;margin-bottom:5px}.muted,small{color:var(--muted)}small{display:block;font-size:12px;line-height:1.75;margin-top:3px}.live{border:1px solid var(--line);color:var(--mint);border-radius:100px;padding:7px 12px;white-space:nowrap;font-size:12px}.live::before{content:'';display:inline-block;width:6px;height:6px;background:currentColor;border-radius:50%;margin-left:7px}.layout{display:grid;grid-template-columns:minmax(255px,310px) minmax(0,1fr);gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);min-width:0}.controls{padding:16px}.controlHead,.chartHead,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}fieldset{border:0;border-top:1px solid var(--line);padding:10px 0 12px;margin:12px 0 0;min-width:0}legend{color:var(--mint);padding:0 0 0 8px;font-size:12px;font-weight:bold}.field{display:block;margin-bottom:9px;font-size:13px}.field:last-child{margin-bottom:0}input,select,button{font:inherit}input,select{width:100%;margin-top:4px;padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);min-height:44px}input{text-align:right;font-variant-numeric:tabular-nums}input[aria-invalid=true]{border-color:#ff9e92}button,summary{cursor:pointer}button{min-height:44px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:8px;padding:7px 11px;font-size:12px}button:hover{border-color:var(--mint);color:var(--mint)}:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.manual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:300px;overflow:auto;padding:4px}.manual .field{margin:0}.primary{color:#102018;background:var(--mint);border-color:var(--mint);font-weight:bold;width:100%}.primary:hover{color:#102018;background:#aff4ce}.result{display:grid;gap:14px;min-width:0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.stat{padding:13px 10px}.stat:first-child{border-color:#527d68;background:#1a2a23}.stat label{font-size:12px;color:var(--muted);display:block}.stat output{display:block;direction:ltr;text-align:right;font-size:clamp(14px,1.8vw,22px);font-weight:bold;overflow-wrap:anywhere;margin-top:6px;font-variant-numeric:tabular-nums}.stat:first-child output{color:var(--mint)}.stat:nth-child(2) output{color:var(--amber)}.chart{padding:15px 14px 12px}.chartHead p{font-size:12px;margin-top:5px}.toolbar{justify-content:start}.legend{display:flex;flex-wrap:wrap;gap:5px;margin:11px 0 2px}.legend button{background:transparent;min-height:37px}.legend button[aria-pressed=false]{opacity:.54;text-decoration:line-through}.swatch{display:inline-block;width:10px;height:3px;vertical-align:middle;margin-left:5px;background:var(--series)}.plotWrap{position:relative;direction:ltr}.plot{width:100%;height:clamp(260px,37vw,370px);display:block;touch-action:pan-y}.plot text{fill:var(--muted);font:11px Vazirmatn,Tahoma,sans-serif}.plot .grid{stroke:var(--line);stroke-dasharray:3 5}.plot .zero{stroke:var(--muted)}.plot .cursor{stroke:var(--muted);stroke-dasharray:5 4}.tip{position:absolute;z-index:1;pointer-events:none;direction:rtl;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12px;top:8px;max-width:95%;box-shadow:0 8px 20px #0005}.tip span{display:block;white-space:nowrap}.detail{padding:0 14px}.detail summary{padding:13px 0;font-weight:bold}.detail[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}.scroll{overflow:auto;max-height:450px;margin-bottom:12px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}th,td{text-align:right;padding:8px;border-bottom:1px solid var(--line)}thead th{position:sticky;top:0;background:var(--field);color:var(--muted)}tbody tr:last-child{background:#20332a;color:var(--mint)}.help{line-height:1.95;font-size:13px;color:var(--muted);padding-bottom:12px}.help p+p{margin-top:7px}a{color:var(--mint)}.error{color:#ffb1a7;padding:12px 14px}.error:empty{display:none}[hidden]{display:none!important}.sr{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:660px){main{padding-top:12px}.layout{grid-template-columns:1fr}header{align-items:start;flex-wrap:wrap}.chart{padding-inline:8px}}
+input,select{font-family:Vazirmatn,Tahoma,sans-serif;font-variant-numeric:tabular-nums}input{unicode-bidi:isolate}
+.compoundSummary{padding:7px 10px 9px;border:1px solid var(--line);border-radius:8px;background:var(--field)}.compoundSummary small:not(:last-child){display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}.compoundSummary strong{color:var(--mint);unicode-bidi:isolate;overflow-wrap:anywhere}.compoundGuide{margin-top:7px}.compoundGuide summary{font-size:12px;color:var(--mint);padding:4px 0}.compoundGuide small{margin-top:7px}.compoundGuide table{font-size:11px;margin-top:8px}.compoundGuide th,.compoundGuide td{padding:6px}.compoundGuide tr.selected{background:#20332a;color:var(--mint)}.split{display:block;color:var(--muted);padding:6px 0 0}
+</style>
+</head>
+<body><main>
+<header><div><div class="eyebrow">ماشین‌حساب سرمایه‌گذاری / تومان</div><h1>سود مرکب</h1><p class="muted">رشد سرمایه را کنار قدرت خرید واقعی ببین.</p></div><span class="live">محاسبه زنده · آفلاین</span></header>
+<div class="layout">
+<form id="settings" class="panel controls" novalidate>
+<div class="controlHead"><h2>تنظیمات سرمایه‌گذاری</h2><button type="reset">بازنشانی</button></div>
+<fieldset><legend>سرمایه و جریان نقدی</legend>
+<label class="field">سرمایه اولیه <span class="muted">· تومان</span><input id="principal" inputmode="decimal" dir="ltr" value="۱۰۰٬۰۰۰٬۰۰۰" aria-describedby="principalHelp"><small id="principalHelp">مبلغی که روز اول سرمایه‌گذاری می‌کنی.</small></label>
+<label class="field">واریز یا برداشت ماهانه <span class="muted">· تومان</span><input id="monthly" inputmode="decimal" dir="ltr" value="۱۰٬۰۰۰٬۰۰۰" aria-describedby="monthlyHelp"><small id="monthlyHelp">مثبت برای واریز، منفی برای برداشت؛ پایان هر ماه.</small></label>
+<label class="field">رشد سالانهٔ واریز/برداشت <span class="muted">· درصد</span><input id="cashGrowth" inputmode="text" dir="ltr" value="۰" aria-describedby="cashGrowthHelp"><small id="cashGrowthHelp">صفر = مبلغ ثابت. مثلاً ۲۰٪ یعنی مبلغ ماهانهٔ سال دوم، ۲۰٪ بیشتر از سال اول می‌شود.</small></label>
+<label class="field">مدت سرمایه‌گذاری <span class="muted">· سال</span><input id="years" inputmode="decimal" dir="ltr" value="۱۰" aria-describedby="yearsHelp"><small id="yearsHelp">سال اعشاری هم پذیرفته می‌شود؛ مثلاً ۲٫۵.</small></label></fieldset>
+<fieldset><legend>بازده و مرکب‌شدن</legend>
+<label class="field">نرخ سود اسمی سالانه <span class="muted">· درصد</span><input id="rate" inputmode="text" dir="ltr" value="۲۵" aria-describedby="rateHelp"><small id="rateHelp">مثبت، صفر یا منفی؛ بدون سقف ۱۰۰٪ و بدون کف.</small></label>
+<label class="field">دامنهٔ نرخ <span class="muted">· واحد درصد</span><input id="delta" inputmode="decimal" dir="ltr" value="۵" aria-describedby="deltaHelp"><small id="deltaHelp">مثلاً نرخ ۲۵ و دامنه ۵، نرخ‌های ۲۰ و ۳۰ را هم نشان می‌دهد. صفر یعنی بدون سناریو.</small></label>
+<label class="field">سود هر چند وقت به سرمایه اضافه شود؟<select id="frequency" aria-describedby="frequencyHelp"><option value="1">سالانه · ۱ بار در سال</option><option value="2">شش‌ماهه · ۲ بار در سال</option><option value="4">فصلی · ۴ بار در سال</option><option value="12" selected>ماهانه · ۱۲ بار در سال</option><option value="365">روزانه · ۳۶۵ بار در سال</option></select><small id="frequencyHelp">سود هر دوره روی موجودی می‌ماند و در دورهٔ بعد خودش هم سود می‌گیرد. این گزینه زمان واریز یا برداشت را تغییر نمی‌دهد.</small></label>
+<div class="compoundSummary" aria-label="خلاصهٔ نرخ مرکب"><small>نرخ هر دوره <strong id="periodRate"></strong></small><small>بازده مؤثر یک سال <strong id="effectiveRate"></strong></small><small>بدون واریز، برداشت یا تعدیل تورم</small></div>
+<small id="rateSplit" class="split"></small>
+<details class="compoundGuide"><summary>مقایسهٔ دوره‌ها با یک میلیون تومان</summary>
+<small>فقط دفعات مرکب‌شدن را عوض می‌کنیم. نرخ اسمی همان نرخ انتخابی توست. در این مثال پولی اضافه یا برداشت نمی‌شود.</small>
+<div id="stepExample"></div><table><caption>موجودی پایان یک سال · تومان</caption><thead><tr><th>دوره</th><th>بازده مؤثر</th><th>موجودی</th></tr></thead><tbody id="compare"></tbody></table>
+<small><b>کدام را انتخاب کنم؟</b> اگر سود هر ماه به اصل پول اضافه می‌شود و ماه بعد روی هر دو سود می‌گیری، «ماهانه» را بزن. اگر سود را جدا می‌گیری و دوباره سرمایه‌گذاری نمی‌کنی، پرداخت ماهانه به‌تنهایی سود مرکب نمی‌سازد.</small>
+<small>اگر بازده یک‌سالهٔ صندوق را داری، همان درصد را با «سالانه» وارد کن تا دوباره مرکب نشود. این حالت رشد یکنواخت در طول سال را فرض می‌کند.</small></details></fieldset>
+<fieldset><legend>تورم و قدرت خرید</legend>
+<label class="field">روش ورود تورم<select id="mode"><option value="fixed">تورم ثابت</option><option value="manual">تورم دستی سال‌به‌سال</option></select></label>
+<label id="fixedField" class="field">تورم سالانه <span class="muted">· درصد</span><input id="fixed" inputmode="decimal" dir="ltr" value="۳۰" aria-describedby="inflationHelp"></label>
+<div id="manual" class="manual" hidden></div><small id="inflationHelp">نرخ تورم باید بیشتر از منفی ۱۰۰٪ باشد. سال‌های جدید با نرخ ثابت پر می‌شوند.</small></fieldset>
+<button type="submit" class="primary">محاسبه</button>
+</form>
+<div class="result">
+<p id="error" class="panel error" role="alert"></p>
+<section id="stats" class="stats" aria-label="خلاصه نتایج">
+<div class="panel stat"><label for="nominal">موجودی نهایی اسمی</label><output id="nominal"></output><small>تومان</small></div>
+<div class="panel stat"><label for="real">قدرت خرید نهایی</label><output id="real"></output><small>به تومان امروز</small></div>
+<div class="panel stat"><label for="paid">خالص آورده</label><output id="paid"></output><small>تومان</small></div>
+<div class="panel stat"><label for="profit">سود یا زیان اسمی</label><output id="profit"></output><small>تومان</small></div></section>
+<section id="chart" class="panel chart" aria-labelledby="chartTitle"><div class="chartHead"><div><h2 id="chartTitle">مسیر رشد سرمایه</h2><p id="span" class="muted"></p></div><div class="toolbar"><button id="csv" type="button">دریافت CSV</button><button id="svgDownload" type="button">دریافت نمودار</button><button type="button" onclick="window.print()">چاپ</button></div></div><div id="legend" class="legend" aria-label="خطوط نمودار"></div>
+<div id="plotWrap" class="plotWrap"><svg id="plot" class="plot" xmlns="http://www.w3.org/2000/svg" tabindex="0" role="img" aria-label="نمودار سالانه؛ برای دیدن مقدار هر سال از کلیدهای جهت چپ و راست یا جدول استفاده کن"></svg><div id="tip" class="tip" hidden></div></div><small>برای دیدن مقادیر، نشانگر را روی نمودار ببر یا از کلیدهای جهت استفاده کن.</small></section>
+<details id="data" class="panel detail"><summary>جدول سال‌به‌سال · تومان</summary><div class="scroll" tabindex="0"><table><caption class="sr">جزئیات محاسبه به تومان</caption><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div></details>
+<details class="panel detail"><summary>روش محاسبه و معنی عددها</summary><div class="help">
+<p><b>موجودی اسمی:</b> سرمایه اولیه و جریان‌های نقدی را با نرخ دوره‌ای رشد می‌دهیم. ضریب هر دورهٔ کامل برابر ۱ + نرخ اسمی سالانه ÷ تعداد دوره‌هاست. واریز یا برداشت در انتهای هر ماه ثبت می‌شود و فقط برای زمانِ باقی‌مانده سود می‌گیرد. ماه ناتمام واریز ندارد.</p>
+<p><b>رشد سالانهٔ واریز/برداشت:</b> مبلغ ورودی سال اول همان مبلغ ماهانه است. در سال دوم، مبلغ هر ماه برابر مبلغ سال اول × (۱ + درصد رشد) می‌شود؛ در سال سوم همین ضریب دوباره روی مبلغ سال دوم اعمال می‌شود. برای برداشت منفی هم همین رشد روی قدرمطلق مبلغ اعمال می‌شود. صفر یعنی مبلغ ماهانه ثابت.</p>
+<p><b>نرخ‌های بسیار منفی:</b> اگر ضریب دوره صفر یا منفی شود، دوره‌های کامل با همان ضریب و بخش ناقص دوره با تغییر خطی محاسبه می‌شوند؛ برای ضریب مثبت از توان کسری استفاده می‌کنیم. علامت موجودی می‌تواند عوض شود؛ این نتیجهٔ ریاضی مدل است، نه پیش‌بینی رفتار حساب واقعی. برداشت‌ها حتی اگر موجودی منفی شود ادامه دارند.</p>
+<p><b>قدرت خرید:</b> موجودی اسمی تقسیم بر حاصل‌ضرب ضرایب تورم از شروع سرمایه‌گذاری است. برای بخش ناقص سال، ضریب تورم همان سال به توان سهمی از سال می‌رسد. عدد واقعی بر حسب تومان امروز است.</p>
+<p><b>خالص آورده:</b> سرمایه اولیه به‌اضافهٔ واریزها و منهای برداشت‌ها. <b>سود یا زیان اسمی:</b> اختلاف موجودی اسمی با خالص آورده. نرخ‌های پایین‌تر و بالاتر لزوماً به موجودی کمتر و بیشتر منجر نمی‌شوند.</p>
+<p>مالیات، کارمزد و محدودیت موجودی لحاظ نشده‌اند. برای خوانایی، تومان‌ها گرد می‌شوند؛ خروجی CSV اعداد محاسبه‌شده را بدون گردکردن نمایشی دارد. اگر نتیجه بیرون از ظرفیت عددی مرورگر باشد، خطا نمایش داده می‌شود. <a href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator" rel="noopener" target="_blank">مرجع امکانات: Investor.gov</a></p>
+</div></details>
+</div></div></main>
+<script id="engine">
+const ungroup=value=>value.replace(/[٬,\s]/g,'');
+const asciiDigits=value=>value.replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)%16));
+function formatEntry(value){
+  return ungroup(value).replace(/[۰-۹٠-٩0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d.charCodeAt(0)%16])
+    .replace(/[.-]/g,c=>c==='.'?'٫':'−')
+    .replace(/^([+−]?)([۰-۹]+)/,(_,sign,digits)=>sign+digits.replace(/(?<=[۰-۹])(?=(?:[۰-۹]{3})+$)/g,'٬'));
+}
+function parse(value){
+  const s=asciiDigits(ungroup(String(value))).replace(/٫/g,'.').replace(/−/g,'-').replace(/^([\d.]+)-$/,'-$1');
+  return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN;
+}
+function compoundingRates(rate, frequency){
+  const period=rate/frequency, fraction=period/100;
+  const effective=frequency===1?rate:100*(fraction> -1?Math.expm1(frequency*Math.log1p(fraction)):(1+fraction)**frequency-1);
+  return {period,effective};
+}
+function model(p,m,n,r,d,f,inflation,cashGrowth=0){
+  if(![p,m,n,r,d,cashGrowth].every(Number.isFinite)||p<0||n<=0||n>1000||d<0||![1,2,4,12,365].includes(f)||inflation.length!==Math.ceil(n)||inflation.some(x=>!Number.isFinite(x)||x<=-100)||cashGrowth<=-100)throw new Error('ورودی‌های محاسبه معتبر نیستند.');
+  const rates=d===0?[r]:[r,r-d,r+d];
+  const valid=x=>{if(!Number.isFinite(x))throw new Error('نتیجه از ظرفیت عددی مرورگر خارج است.');return x};
+  const factor=(q,t)=>{
+    const h=t*f, whole=Math.floor(h+1e-12), part=Math.max(0,h-whole);
+    if(q>0)return q**h;
+    return q**whole*(1+(q-1)*part);
+  };
+  let balances=rates.map(()=>p), priceIndex=1;
+  const rows=[{year:0,base:p,low:p,high:p,real:p,paid:p,profit:0,inflation:null}];
+  for(let i=0;i<inflation.length;i++){
+    const t=Math.min(1,n-i), months=Math.floor(t*12+1e-12);
+    balances=rates.map((rate,j)=>{
+      const q=valid(1+valid(rate)/100/f);
+      let b=balances[j]===0?0:balances[j]*factor(q,t);
+      if(m!==0)for(let k=1;k<=months;k++){
+        const monthlyCash=m*(1+cashGrowth/100)**i;
+        b+=monthlyCash*factor(q,Math.max(0,t-k/12));
+      }
+      return valid(b);
+    });
+    const [base,low,high]=balances;
+    const g=1+cashGrowth/100;
+    const prior=(Math.abs(g-1)<1e-14?i:(g**i-1)/(g-1));
+    const paid=valid(p+m*12*(prior+t*g**i));
+    priceIndex=valid(priceIndex*(1+inflation[i]/100)**t);
+    if(priceIndex===0)throw new Error('شاخص تجمعی تورم از ظرفیت عددی مرورگر خارج است.');
+    rows.push({year:Math.min(i+1,n),base,low,high,real:valid(base/priceIndex),paid,profit:valid(base-paid),inflation:inflation[i]});
+  }
+  return rows;
+}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), fa=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:8}), cash=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}), compact=new Intl.NumberFormat('fa-IR',{notation:'compact',maximumFractionDigits:1}), sci=new Intl.NumberFormat('fa-IR',{notation:'scientific',maximumFractionDigits:3});
+const money=v=>Math.abs(v)>=1e15?sci.format(v):cash.format(v);
+const yearText=v=>fa.format(v), pct=v=>`${Math.abs(v)>=1e12?sci.format(v):fa.format(v)}٪`;
+const series=[['base','موجودی اسمی','#89eab5'],['real','قدرت خرید','#f5ce87'],['paid','خالص آورده','#aebfb7'],['low','نرخ پایین‌تر','#9fbcff'],['high','نرخ بالاتر','#eca9cb']];
+const settings=$('settings'), manualValues=new Map(), muted=new Set();
+let rows=[], activeSeries=[], columns=[], focusIndex=-1, locate;
+function read(id,name,{optional=false,min=-Infinity,max=Infinity,exclusive=false}={}){
+  const el=$(id), text=el.value.trim(), value=!text&&optional?0:parse(text);
+  if(!Number.isFinite(value)||value<min||value>max||(exclusive&&value===min)){
+    el.setAttribute('aria-invalid','true');
+    const detail=id==='years'?' (بیشتر از صفر تا هزار سال)':id==='principal'||id==='delta'?' (صفر یا بیشتر)':id==='fixed'||id.startsWith('yearRate')||id==='cashGrowth'?' (بیشتر از منفی ۱۰۰٪)':'';
+    throw new Error(`«${name}» را به‌صورت عدد معتبر وارد کن${detail}.`);
+  }
+  return value;
+}
+function syncManual(n){
+  const holder=$('manual'), manual=$('mode').value==='manual';
+  holder.hidden=!manual; $('fixedField').hidden=manual;
+  while(holder.children.length>n)holder.lastElementChild.remove();
+  if(!manual)return;
+  for(let i=holder.children.length;i<n;i++){
+    const label=document.createElement('label'), input=document.createElement('input');
+    label.className='field';label.textContent=`سال ${yearText(i+1)} · ٪`;
+    input.id=`yearRate${i}`;input.dir='ltr';input.inputMode='decimal';input.value=manualValues.get(i)??$('fixed').value;
+    label.append(input);holder.append(label);
+  }
+}
+function update(){
+  const frequency=Number($('frequency').value), rate=parse($('rate').value);
+  const {period,effective}=compoundingRates(rate,frequency);
+  const frequencyLabels={1:'سالانه',2:'شش‌ماهه',4:'فصلی',12:'ماهانه',365:'روزانه'};
+  for(const [id,value] of [['periodRate',period],['effectiveRate',effective]]){
+    $(id).textContent=Number.isFinite(value)?(value!==0&&Math.abs(value)<1e-8?`${sci.format(value)}٪`:pct(value)):Number.isFinite(rate)?'خارج از محدودهٔ عددی':'—';
+  }
+  const periodText=Number.isFinite(period)?`نرخ هر ${frequencyLabels[frequency]||'دوره'}: ${pct(period)} از موجودی همان لحظه.`:'نرخ هر دوره: —';
+  $('rateSplit').textContent=periodText;
+  const comparisons=[1,2,4,12,365].map(f=>{const x=compoundingRates(rate,f);return [f,frequencyLabels[f],x.effective,Number.isFinite(x.effective)?1000000*(1+x.effective/100):NaN]});
+  $('compare').innerHTML=comparisons.map(([f,label,effect,balance])=>`<tr class="${f===frequency?'selected':''}"><th>${label}</th><td>${Number.isFinite(effect)?pct(effect):'—'}</td><td>${Number.isFinite(balance)?money(balance):'—'}</td></tr>`).join('');
+  const monthlyExample=compoundingRates(24,12), monthOne=1000000*(1+monthlyExample.period/100), monthTwo=monthOne*(1+monthlyExample.period/100), secondInterest=monthTwo-monthOne;
+  $('stepExample').innerHTML=`<small>مثال آموزشی: نرخ اسمی ۲۴٪ با مرکب ماهانه یعنی هر ماه ۲٪. یک میلیون تومان بعد از ماه اول <b>${money(monthOne)}</b> می‌شود؛ ماه دوم، سود ۲٪ روی این موجودی جدید است: <b>${money(secondInterest)}</b> سود، نه ۲۰٬۰۰۰ تومان. پایان سال: <b>${money(1000000*(1+monthlyExample.period/100)**12)}</b> تومان، یعنی بازده مؤثر ${pct(monthlyExample.effective)}.</small>`;
+  settings.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
+  const n=parse($('years').value);
+  syncManual(n>0&&n<=1000?Math.ceil(n):0);
+  try{
+    const years=read('years','مدت سرمایه‌گذاری',{min:0,max:1000,exclusive:true});
+    const rates=$('mode').value==='manual'?Array.from({length:Math.ceil(years)},(_,i)=>read(`yearRate${i}`,`تورم سال ${yearText(i+1)}`,{min:-100,exclusive:true})):Array(Math.ceil(years)).fill(read('fixed','تورم سالانه',{min:-100,exclusive:true}));
+    const r=read('rate','نرخ سود سالانه'), d=read('delta','دامنهٔ نرخ',{optional:true,min:0}), g=read('cashGrowth','رشد سالانهٔ واریز/برداشت',{optional:true,min:-100,exclusive:true});
+    rows=model(read('principal','سرمایه اولیه',{min:0}),read('monthly','واریز ماهانه',{optional:true}),years,r,d,Number($('frequency').value),rates,g);
+    const end=rows.at(-1);
+    for(const [id,key] of [['nominal','base'],['real','real'],['paid','paid'],['profit','profit']])$(id).value=money(end[key]);
+    $('span').textContent=`از شروع تا ${yearText(years)} سال · نرخ پایه ${pct(r)} · تومان`;
+    activeSeries=series.filter(([key])=>d||!['low','high'].includes(key)).map(([key,label,color])=>[key,key==='low'?`${label} (${pct(r-d)})`:key==='high'?`${label} (${pct(r+d)})`:label,color]);
+    if(activeSeries.every(([key])=>muted.has(key)))muted.delete('base');
+    columns=[['year','سال'],...activeSeries.map(([key,label])=>[key,label]),['profit','سود/زیان اسمی'],['inflation','تورم سالانه']];
+    $('tableHead').innerHTML=`<tr>${columns.map(([,label])=>`<th scope="col">${label}</th>`).join('')}</tr>`;
+    $('tableBody').innerHTML=rows.map(row=>`<tr>${columns.map(([key])=>key==='year'?`<th scope="row">${row.year?yearText(row.year):'شروع'}</th>`:`<td>${key==='inflation'?(row[key]===null?'—':pct(row[key])):money(row[key])}</td>`).join('')}</tr>`).join('');
+    renderLegend();$('error').textContent='';
+    ['stats','chart','data'].forEach(id=>$(id).hidden=false);
+    focusIndex=-1;draw();
+  }catch(e){rows=[]; $('error').textContent=e.message;['stats','chart','data'].forEach(id=>$(id).hidden=true);}
+}
+function renderLegend(){
+  $('legend').replaceChildren(...activeSeries.map(([key,label,color])=>{
+    const button=document.createElement('button');button.type='button';button.setAttribute('aria-pressed',String(!muted.has(key)));
+    button.innerHTML=`<i class="swatch" style="--series:${color}"></i>${label}`;
+    button.onclick=()=>{if(!muted.has(key)&&activeSeries.filter(([k])=>!muted.has(k)).length===1)return;if(muted.has(key))muted.delete(key);else muted.add(key);button.setAttribute('aria-pressed',String(!muted.has(key)));draw();};
+    return button;
+  }));
+}
+function draw(){
+  if(!rows.length)return;
+  const svg=$('plot'), w=svg.clientWidth||600,h=svg.clientHeight||330,left=w<400?68:86,right=15,top=18,bottom=h-38;
+  const shown=activeSeries.filter(([key])=>!muted.has(key));
+  let scale=0; for(const row of rows)for(const [key] of shown)scale=Math.max(scale,Math.abs(row[key]));scale=scale||1;
+  let lo=0,hi=0; for(const row of rows)for(const [key] of shown){const z=row[key]/scale;lo=Math.min(lo,z);hi=Math.max(hi,z);}if(lo===hi)hi=1;
+  const end=rows.at(-1).year, x=t=>left+(w-left-right)*t/end, y=v=>bottom-(bottom-top)*(v/scale-lo)/(hi-lo);
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const parts=[];
+  for(let i=0;i<=4;i++){
+    const v=(lo+(hi-lo)*i/4)*scale, Y=bottom-(bottom-top)*i/4;
+    const label=Math.abs(v)>=1e13?sci.format(v):compact.format(v);
+    parts.push(`<line class="grid" x1="${left}" x2="${w-right}" y1="${Y}" y2="${Y}"/><text x="${left-7}" y="${Y+4}" text-anchor="end">${label}</text>`);
+  }
+  if(lo<0&&hi>0)parts.push(`<line class="zero" x1="${left}" x2="${w-right}" y1="${y(0)}" y2="${y(0)}"/>`);
+  const tickCount=w<450?4:7,tickStep=Math.max(1,Math.ceil(end/tickCount)),ticks=[0];
+  for(let t=tickStep;t<end;t+=tickStep)if(x(end)-x(t)>38)ticks.push(t);ticks.push(end);
+  for(const t of ticks)parts.push(`<text x="${x(t)}" y="${bottom+19}" text-anchor="${t===end?'end':'middle'}">${yearText(t)}</text>`);
+  parts.push(`<text x="${left+(w-left-right)/2}" y="${h-2}" text-anchor="middle">سال</text>`);
+  for(const [key,,color] of shown){
+    const points=rows.map(row=>`${x(row.year).toFixed(2)},${y(row[key]).toFixed(2)}`).join(' ');
+    parts.push(`<polyline points="${points}" fill="none" stroke="${color}" stroke-width="${key==='base'?3:1.7}" ${key==='paid'?'stroke-dasharray="6 4"':''} stroke-linejoin="round"/>`);
+  }
+  svg.innerHTML=parts.join('')+'<g id="marker"></g>';
+  locate=(index)=>{
+    const tooltip=$('tip'), marker=$('marker');focusIndex=index;
+    if(index<0){tooltip.hidden=true;marker.replaceChildren();return;}
+    const row=rows[index], X=x(row.year);
+    marker.innerHTML=`<line class="cursor" x1="${X}" x2="${X}" y1="${top}" y2="${bottom}"/>`+shown.map(([key,,color])=>`<circle cx="${X}" cy="${y(row[key])}" r="4" fill="${color}"/>`).join('');
+    tooltip.innerHTML=`<b>${row.year?`سال ${yearText(row.year)}`:'شروع'}</b>`+shown.map(([key,label])=>`<span>${label}: ${money(row[key])} تومان</span>`).join('');
+    tooltip.hidden=false;tooltip.style.left=`${Math.max(0,Math.min(w-tooltip.offsetWidth,X+9))}px`;
+  };
+  locate(Math.min(focusIndex,rows.length-1));
+}
+$('plot').addEventListener('pointermove',e=>{
+  if(!rows.length||!locate)return;
+  const rect=e.currentTarget.getBoundingClientRect(), left=rect.width<400?68:86;
+  const t=(e.clientX-rect.left-left)/(rect.width-left-15)*rows.at(-1).year;
+  const index=Math.max(0,Math.min(rows.length-1,Math.round(t))), prev=rows[Math.max(0,index-1)], cur=rows[index], next=rows[Math.min(rows.length-1,index+1)];
+  locate(Math.abs(t-prev.year)<Math.abs(t-cur.year)?index-1:Math.abs(t-next.year)<Math.abs(t-cur.year)?index+1:index);
+});
+$('plot').addEventListener('pointerleave',()=>locate?.(-1));
+$('plot').addEventListener('blur',()=>locate?.(-1));
+$('plot').addEventListener('keydown',e=>{
+  if(!rows.length||!locate||!['ArrowLeft','ArrowRight','Home','End','Escape'].includes(e.key))return;e.preventDefault();
+  locate(e.key==='Home'?0:e.key==='End'?rows.length-1:e.key==='Escape'?-1:Math.min(rows.length-1,Math.max(0,focusIndex+(e.key==='ArrowRight'?1:-1))));
+});
+function download(text,type,name){const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+$('csv').onclick=()=>download('\ufeff'+columns.map(([,label])=>label).join(',')+'\r\n'+rows.map(row=>columns.map(([key])=>row[key]??'').join(',')).join('\r\n'),'text/csv;charset=utf-8','compound-interest-toman.csv');
+$('svgDownload').onclick=()=>{
+  const original=$('plot'), copy=original.cloneNode(true), ns=copy.namespaceURI;
+  copy.setAttribute('width',original.clientWidth);copy.setAttribute('height',original.clientHeight);copy.removeAttribute('tabindex');copy.querySelector('#marker').remove();
+  const style=document.createElementNS(ns,'style');style.textContent='text{fill:#aabbb1;font:11px Vazirmatn,Tahoma,sans-serif}.grid{stroke:#35443d;stroke-dasharray:3 5}.zero{stroke:#aabbb1}';
+  const bg=document.createElementNS(ns,'rect');bg.setAttribute('width','100%');bg.setAttribute('height','100%');bg.setAttribute('fill','#17201d');
+  const title=document.createElementNS(ns,'title');title.textContent='مسیر رشد سرمایه · تومان';copy.prepend(title,style,bg);
+  download(new XMLSerializer().serializeToString(copy),'image/svg+xml;charset=utf-8','compound-interest-toman.svg');
+};
+settings.addEventListener('beforeinput',e=>{
+  const el=e.target;
+  if(!(el instanceof HTMLInputElement)||el.selectionStart!==el.selectionEnd)return;
+  const at=el.selectionStart, back=e.inputType==='deleteContentBackward';
+  if((back&&el.value[at-1]==='٬')||(e.inputType==='deleteContentForward'&&el.value[at]==='٬')){
+    const next=at+(back?-1:1);
+    el.setSelectionRange(next,next);
+  }
+});
+function formatInput(el){
+  const before=el.value, after=formatEntry(before);
+  if(before===after)return;
+  const caret=el.selectionStart??before.length;
+  let count=ungroup(before.slice(0,caret)).length, at=0;
+  while(count&&at<after.length){if(after[at++]!=='٬')count--;}
+  el.value=after; el.setSelectionRange(at,at);
+}
+function onEntry(e){
+  if(e.isComposing)return;
+  if(e.target instanceof HTMLInputElement){
+    formatInput(e.target);
+    if(e.target.parentElement.parentElement===$('manual'))manualValues.set(Number(e.target.id.slice(8)),e.target.value);
+  }
+  update();
+}
+settings.addEventListener('input',onEntry);
+settings.addEventListener('compositionend',onEntry);
+settings.addEventListener('focusout',e=>{if(e.target instanceof HTMLInputElement)formatInput(e.target);});
+settings.addEventListener('submit',e=>{e.preventDefault();update();});
+settings.addEventListener('reset',()=>{manualValues.clear();muted.clear();$('manual').replaceChildren();$('data').open=false;requestAnimationFrame(update);});
+new ResizeObserver(draw).observe($('plotWrap'));
+update();
+</script></body></html>
