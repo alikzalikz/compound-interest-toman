@@ -501,9 +501,9 @@ const reportTitle=(mode='main')=>mode==='chain'?tr(`گزارش ترکیب ${bran
 const english={
   "تومن مرکب":"@line",
   "توکب":"@brand",
-  "رشد سرمایه را کنار قدرت خرید واقعی ببین.":"See how your investment grows and what it can buy.",
+  "رشد سرمایه را کنار قدرت خرید واقعی ببین.":"Project your investment growth and its purchasing power.",
   "شبکه‌های اجتماعی":"Social links",
-  "محاسبه زنده · آفلاین":"Live calculator · Offline",
+  "محاسبه زنده · آفلاین":"Live · Works offline",
   "تنظیمات سرمایه‌گذاری":"Investment settings",
   "بازنشانی":"Reset",
   "سرمایه و جریان نقدی":"Capital and cash flow",
@@ -511,16 +511,16 @@ const english={
   "· تومان":"· {unit}",
   "مبلغی که روز اول سرمایه‌گذاری می‌کنی.":"Amount invested on day one.",
   "واریز یا برداشت ماهانه":"Monthly deposit or withdrawal",
-  "مثبت برای واریز، منفی برای برداشت؛ پایان هر ماه.":"Positive for deposits, negative for withdrawals; applied at month-end.",
-  "رشد سالانهٔ واریز/برداشت":"Annual cash flow growth",
+  "مثبت برای واریز، منفی برای برداشت؛ پایان هر ماه.":"Positive to deposit, negative to withdraw. Applied at month-end.",
+  "رشد سالانهٔ واریز/برداشت":"Annual change in monthly cash flow",
   "· درصد":"· percent",
   "صفر = مبلغ ثابت. مثلاً ۲۰٪ یعنی مبلغ ماهانهٔ سال دوم، ۲۰٪ بیشتر از سال اول می‌شود.":"Zero keeps cash flow fixed. At 20%, the monthly amount rises by 20% each year.",
   "مدت سرمایه‌گذاری":"Investment term",
   "· سال":"· years",
-  "سال اعشاری هم پذیرفته می‌شود؛ مثلاً ۲٫۵.":"Fractional years are allowed, for example 2.5.",
+  "سال اعشاری هم پذیرفته می‌شود؛ مثلاً ۲٫۵.":"Partial years are allowed, e.g. 2.5.",
   "بازده و مرکب‌شدن":"Return and compounding",
   "نرخ سود اسمی سالانه":"Nominal annual return",
-  "مثبت، صفر یا منفی؛ بدون سقف ۱۰۰٪ و بدون کف.":"Positive, zero or negative; no 100% cap or lower limit.",
+  "مثبت، صفر یا منفی؛ بدون سقف ۱۰۰٪ و بدون کف.":"Positive, zero, or negative. Returns can exceed 100%.",
   "دامنهٔ نرخ":"Rate range",
   "· واحد درصد":"· percentage points",
   "مثلاً نرخ ۲۵ و دامنه ۵، نرخ‌های ۲۰ و ۳۰ را هم نشان می‌دهد. صفر یعنی بدون سناریو.":"At a rate of 25 and a range of 5, the chart also shows 20 and 30. Zero hides the extra scenarios.",
@@ -543,7 +543,7 @@ const english={
   "موجودی":"Balance",
   "کدام را انتخاب کنم؟":"Which should I choose?",
   "اگر سود هر ماه به اصل پول اضافه می‌شود و ماه بعد روی هر دو سود می‌گیری، «ماهانه» را بزن. اگر سود را جدا می‌گیری و دوباره سرمایه‌گذاری نمی‌کنی، پرداخت ماهانه به‌تنهایی سود مرکب نمی‌سازد.":"Choose monthly if interest is reinvested every month. A monthly payout that you do not reinvest does not compound.",
-  "اگر بازده یک‌سالهٔ صندوق را داری، همان درصد را با «سالانه» وارد کن تا دوباره مرکب نشود. این حالت رشد یکنواخت در طول سال را فرض می‌کند.":"For an already effective annual return, choose annual so the rate is not compounded again. This assumes steady growth through the year.",
+  "اگر بازده یک‌سالهٔ صندوق را داری، همان درصد را با «سالانه» وارد کن تا دوباره مرکب نشود. این حالت رشد یکنواخت در طول سال را فرض می‌کند.":"Already have the effective annual return? Choose annual to avoid compounding it again. The model assumes steady growth within the year.",
   "تورم و قدرت خرید":"Inflation and purchasing power",
   "روش ورود تورم":"Inflation mode",
   "تورم ثابت":"Constant inflation",
@@ -610,7 +610,7 @@ const english={
   "قدرت خرید":"Purchasing power",
   "موجودی اسمی":"Nominal balance",
   "هر خط در پایان مدت خودش تمام می‌شود. برای آزمودن نرخ دیگری، یک کپی بساز و نرخش را عوض کن.":"Each line ends at its own term. Copy a scenario to test a different return.",
-  "نتایج پایان دوره":"End-of-term results",
+  "نتایج پایان دوره":"Results at a glance",
   "پایان دوره‌های متفاوت را مستقیم رتبه‌بندی نکن؛ مدت و خالص آورده را هم در نظر بگیر.":"Do not rank results across different terms without considering duration and net contributions.",
   "جدول نتایج مقایسه":"Comparison results table",
   "نتایج پایان دوره به تومان":"End-of-term results in {unit}",
@@ -647,14 +647,14 @@ const english={
   "تورم سال ¤":"Year {0} inflation",
   "نرخ سود سالانه":"Annual return",
   "واریز ماهانه":"Monthly deposit",
-  "از شروع تا ¤ سال · نرخ پایه ¤ · تومان":"Start to year {0} · Base return {1} · {unit}",
+  "از شروع تا ¤ سال · نرخ پایه ¤ · تومان":"Years 0–{0} · {1} base return · {unit}",
   "سال":"Year",
   "شروع":"Start",
   "سال ¤":"Year {0}",
   "<span>¤: ¤ تومان</span>":"<span>{0}: {1} {unit}</span>",
   " تومان":" {unit}",
   "واریز/برداشت ماهانه":"Monthly deposit/withdrawal",
-  "رشد سالانه جریان نقدی":"Annual cash flow growth",
+  "رشد سالانه جریان نقدی":"Annual change in monthly cash flow",
   " سال":" years",
   "دامنه سناریو":"Scenario range",
   " واحد درصد":" percentage points",
@@ -686,7 +686,7 @@ const english={
   "موجودی اسمی · تومان":"Nominal balance · {unit}",
   "سناریو ¤":"Scenario {0}",
   "تورم سال‌به‌سال · ٪":"Annual inflation rates · %",
-  "¤ از ¤ ¤":"{0} of {1} {2}",
+  "¤ از ¤ ¤":"{0} / {1}",
   "مرحله":"Stage",
   "مرحلهٔ ¤: ¤":"Stage {0}: {1}",
   "برای سناریو نام وارد کن.":"Enter a scenario name.",
@@ -955,8 +955,8 @@ function update(){
 }
 function renderLegend(){
   $('legend').replaceChildren(...activeSeries.map(([key,label,color])=>{
-    const button=document.createElement('button');button.type='button';button.setAttribute('aria-pressed',String(!muted.has(key)));
-    button.innerHTML=`<i class="swatch" style="--series:${color}"></i>${label}`;
+    const button=document.createElement('button');button.type='button';button.dataset.series=key;button.setAttribute('aria-pressed',String(!muted.has(key)));
+    button.innerHTML=`<svg class="swatch" viewBox="0 0 16 4" aria-hidden="true"><path d="M1 2h14" stroke="${color}" stroke-width="2" stroke-linecap="round" ${key==='paid'?'stroke-dasharray="4 3"':''}/></svg>${label}`;
     button.onclick=()=>{if(!muted.has(key)&&activeSeries.filter(([k])=>!muted.has(k)).length===1)return;if(muted.has(key))muted.delete(key);else muted.add(key);button.setAttribute('aria-pressed',String(!muted.has(key)));draw();saveSettings();};
     return button;
   }));
@@ -1608,6 +1608,64 @@ html[dir=ltr] :is(#benchmarkView,#benchPrompt,.tip,.social .live){direction:ltr}
 html[dir=ltr] :is(input,th,td,.stat output,.exportPopover button){text-align:left}
 .exportReport[dir=ltr],.exportReport[dir=ltr] .exportMeta{direction:ltr}
 .exportReport[dir=ltr] :is(.exportMeta,.exportStat strong,.exportTable th,.exportTable td,.exportSetting span){text-align:left}
+/* Live surfaces only; image/PDF reports retain their own layout. */
+body{background:radial-gradient(ellipse at 42% 0,#1a2a23 0,transparent 380px),var(--bg)}
+main{max-width:1440px}
+main>header{align-items:center;flex-wrap:wrap;column-gap:24px;row-gap:16px;margin-block-end:24px}
+main>header h1{font-size:clamp(31px,4vw,47px);line-height:1.15}
+main>header p{margin-block-start:8px;line-height:1.6}
+html[lang=en] :is(main,#benchmarkView,#benchPrompt,#localeDialog){font-family:system-ui,sans-serif}
+html[lang=en] :is(main,#benchmarkView) :is(input,select,.plot text){font-family:system-ui,sans-serif}
+.social .live{display:inline-flex;align-items:center;gap:7px;margin:0 6px;background:#1a2d24}
+.social .live::before{margin:0}
+.layout{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px}
+.result{gap:16px}
+.controls,.result>.chart{padding:18px}
+.controlHead{gap:8px;margin-block-end:10px}
+.controlHead button{min-height:36px;color:var(--muted)}
+.controls fieldset{margin-block-start:17px;padding-block:10px 4px}
+.controls legend{padding:0;padding-inline-end:8px;line-height:1.6}
+.controls .field{font-weight:550;margin-block-end:12px;line-height:1.6}
+.controls .field small{font-weight:400;line-height:1.55}
+.controls .primary{margin-block-start:10px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{display:grid;grid-template-rows:minmax(2.6em,auto) auto auto;align-content:start;padding:14px}
+.stat label{line-height:1.35;font-weight:600}
+.stat output{font-size:clamp(18px,2.1vw,28px);line-height:1.2}
+.stat small{margin-block-start:5px}
+.stat:first-child{background:linear-gradient(145deg,#223d31,#192922);border-color:#527d68}
+.result .chartHead>.toolbar,#benchTools{max-width:100%;row-gap:4px}
+.result .chartHead>div:first-child{min-width:0}
+#legend{gap:5px;border-block-start:1px solid var(--line);padding-block-start:9px}
+#legend button{display:inline-flex;align-items:center;gap:6px;border-color:transparent;min-height:34px;padding:4px 7px;text-align:start}
+#legend button:hover{border-color:var(--line);background:var(--field)}
+#legend .swatch{flex:none;margin:0;width:16px;height:4px;background:none}
+.result .plotWrap,#benchmarkView .plotWrap{border-radius:10px;background:linear-gradient(180deg,#121c17,#121c1700);margin-block:8px 4px}
+.result .tip span{white-space:normal;overflow-wrap:anywhere}
+.result .detail{padding-inline:16px}
+.result .help{max-width:80ch}
+.exportPopover{right:auto;inset-inline-end:0;width:142px}
+#benchmarkView{height:fit-content;overflow:auto}
+#benchmarkView .chart{min-width:0}
+#benchmarkView .benchBody>div{min-width:0}
+#benchmarkView .benchMetric{flex-wrap:wrap;max-width:100%}
+#benchMetric{max-width:100%}
+#benchmarkView :is(.benchEditor,.benchResults){padding:14px}
+#benchmarkView .benchActions{margin-block:12px}
+#benchCount{margin-inline-end:4px;font-variant-numeric:tabular-nums}
+#benchDelete,#benchClear{background:transparent}
+#benchDelete:hover,#benchClear:hover{background:#381f21}
+@media(max-width:1020px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:14px}
+ main>header{margin-block-end:16px;padding-block-end:14px}
+ .stat{padding:12px}
+ .stat label{min-height:0}
+ .controls,.result>.chart{padding:12px}
+ .result .chartHead{align-items:flex-start}
+ #benchmarkView{height:100dvh}
+ .social{row-gap:7px}
+}
 </style>
 <dialog id="localeDialog" class="panel" aria-labelledby="localeTitle"><form id="localeForm">
   <h2 id="localeTitle"></h2><p id="localeNote" class="muted"></p><div id="localeSetup" class="localeControls"></div>
