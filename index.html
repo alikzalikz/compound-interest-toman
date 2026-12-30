@@ -1581,10 +1581,13 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 setupComparison();
 </script>
 <style>
-.social{flex-wrap:wrap}
-.localeControls{display:flex;align-items:center;gap:6px;direction:inherit}
-.social .localeControls{direction:rtl}
-html[dir=ltr] .social .localeControls{direction:ltr}
+.headerTools,.headerPreferences{display:flex;align-items:center;flex-wrap:wrap;max-width:100%}
+.headerTools{gap:12px 16px}
+.headerPreferences{gap:8px 12px}
+.headerTools .social{gap:2px;border-inline-start:1px solid var(--line);padding-inline-start:10px;direction:inherit}
+.headerTools .live{display:inline-flex;align-items:center;gap:7px;background:#1a2d24}
+.headerTools .live::before{margin:0}
+.localeControls{display:flex;align-items:center;gap:6px}
 #localeSetup{margin-block:12px 16px;flex-wrap:wrap}
 .localeMenu{position:relative;font-size:12px;line-height:1.5}
 .localeMenu summary,.localeOptions button{display:flex;align-items:center;gap:7px;min-height:38px;white-space:nowrap}
@@ -1603,7 +1606,11 @@ html[dir=ltr] .social .localeControls{direction:ltr}
 .localeOptions button svg:last-child:not(.localeFlag){margin-inline-start:auto}
 .localeOptions button[aria-pressed=false] svg:last-child:not(.localeFlag){visibility:hidden}
 #localeSetup .localeOptions{position:static;margin-top:5px;box-shadow:none}
-@media(max-width:480px){html[dir=ltr] .localeOptions{inset-inline-end:auto;inset-inline-start:0}.social .live{margin-left:0}}
+@media(max-width:480px){
+ .headerTools{gap:7px}
+ .headerTools .social{border:0;padding:0}
+ .headerPreferences .localeMenu:first-child .localeOptions{inset-inline-end:auto;inset-inline-start:0}
+}
 #localeDialog{width:min(420px,calc(100% - 32px));margin:auto;padding:20px;background:var(--field);color:var(--ink)}
 #localeDialog::backdrop{background:#050a08cc}
 #localeDialog .primary{margin:0}
@@ -1699,7 +1706,10 @@ function localizeStatic(){for(const render of staticCopy)render();}
 const localeStorageKey='tokab:locale:v1';
 function setupLocale(){
   const controls=document.createElement('div');controls.className='localeControls';
-  document.querySelector('header .live').after(controls);
+  const live=document.querySelector('header .live'), social=live.closest('nav');
+  const tools=document.createElement('div'), preferences=document.createElement('div');
+  tools.className='headerTools';preferences.className='headerPreferences';
+  social.before(tools);tools.append(preferences,social);preferences.append(live,controls);
   const dialog=$('localeDialog'), menus=[];
   const icon=path=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
   const globe=icon('<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>');
