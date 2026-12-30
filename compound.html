@@ -504,8 +504,8 @@ function compoundingRates(rate, frequency){
   const effective=frequency===1?rate:100*(fraction> -1?Math.expm1(frequency*Math.log1p(fraction)):(1+fraction)**frequency-1);
   return {period,effective};
 }
-function model(p,m,n,r,d,f,inflation,cashGrowth=0){
-  if(![p,m,n,r,d,cashGrowth].every(Number.isFinite)||p<0||n<=0||n>1000||d<0||![1,2,4,12,365].includes(f)||inflation.length!==Math.ceil(n)||inflation.some(x=>!Number.isFinite(x)||x<=-100)||cashGrowth<=-100)throw new Error('ورودی‌های محاسبه معتبر نیستند.');
+function model(p,m,n,r,d,f,inflation,cashGrowth=0,carried=false){
+  if(![p,m,n,r,d,cashGrowth].every(Number.isFinite)||(!carried&&p<0)||n<=0||n>1000||d<0||![1,2,4,12,365].includes(f)||inflation.length!==Math.ceil(n)||inflation.some(x=>!Number.isFinite(x)||x<=-100)||cashGrowth<=-100)throw new Error('ورودی‌های محاسبه معتبر نیستند.');
   const rates=d===0?[r]:[r,r-d,r+d];
   const valid=x=>{if(!Number.isFinite(x))throw new Error('نتیجه از ظرفیت عددی مرورگر خارج است.');return x};
   const factor=(q,t)=>{
@@ -760,4 +760,426 @@ settings.addEventListener('reset',()=>{try{localStorage.setItem(storageKey,'null
 new ResizeObserver(()=>draw()).observe($('plotWrap'));
 restoreSettings();
 update();
+</script>
+<style>
+#benchmarkView{width:min(1280px,calc(100% - 32px));max-width:none;height:min(920px,calc(100dvh - 32px));max-height:calc(100dvh - 32px);padding:20px;margin:auto;color:var(--ink);background:var(--field);direction:rtl}
+#benchOpen,#chainOpen{display:flex;align-items:center;gap:6px;font-size:12px;background:transparent;color:var(--muted);border-color:transparent}
+:is(#benchOpen,#chainOpen):is(:hover,:focus-visible){color:var(--ink);border-color:var(--line)}
+#benchmarkView [hidden]{display:none!important}
+#benchmarkView h3{margin:0 0 6px;font-size:15px}
+body:has(#benchmarkView[open]){overflow:hidden}
+#benchmarkView .exportMenu summary{border-color:var(--line)}
+#benchmarkView .exportPopover{right:auto;left:0}
+#benchPrompt{direction:rtl;color:var(--ink);padding:24px;width:min(420px,92vw);margin:auto;overflow-wrap:anywhere}
+#benchPrompt::backdrop{background:#050a08ba}#benchPrompt p{line-height:1.9;margin:12px 0}
+#benchPrompt .toolbar{justify-content:flex-end}
+#benchDelete,.benchDanger{background:#381f21;color:#ffada5;border-color:#804244}
+#benchDelete:hover,.benchDanger:hover{background:#693030;color:white}
+#benchFields label:has([data-field=monthly]),#benchFields label:has([data-field=cashGrowth]),#benchFields label:has(select),#benchFields label:has([data-field=principal]){grid-column:1/-1}
+#benchFields label{line-height:1.8}#benchFields input{min-height:44px}
+.benchTotal th,.benchTotal td{color:var(--mint);font-weight:bold;background:#20332a}
+#benchRows th{max-width:180px}#benchInputs summary{color:var(--mint);padding:8px 0}
+#benchTransfer{color:var(--mint)}#benchIncoming{margin:8px 0;color:var(--amber)}
+#benchToolbar button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+#benchmarkView button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:480px){#benchFields{grid-template-columns:1fr}#benchmarkView .benchEditor{padding:12px}}
+#benchmarkView::backdrop{background:#050a08cc}
+#benchmarkView :is(button,summary,select){min-height:40px}
+#benchmarkView .chartHead{align-items:flex-start}
+.benchIntro{margin:4px 0 12px}.benchActions{margin:10px 0;justify-content:flex-start}
+.benchEditor .primary{width:auto;margin:0;padding-inline:14px}
+.benchChoices{margin:8px 0 12px;max-height:112px;overflow:auto;align-content:flex-start}
+.benchChoices button{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.benchChoices button[aria-pressed=false]{opacity:1;text-decoration:none}
+.benchChoices button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+.benchSwatch{display:inline-block;width:12px;height:4px;vertical-align:middle;border-radius:4px;margin-inline-end:6px;background:var(--series)}
+.benchBody{display:grid;grid-template-columns:minmax(320px,360px) minmax(0,1fr);gap:12px;align-items:start}
+.benchEditor{padding:18px}.benchEditor .field{margin:0 0 8px}.benchEditor .toolbar{justify-content:flex-start}
+.benchFields{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:8px}
+.benchFields input,.benchFields select{min-width:0}.benchManual{grid-column:1/-1;max-height:200px;overflow:auto}
+.benchMetric{display:flex;align-items:center;gap:6px;font-size:12px}.benchMetric select{width:auto;margin:0}
+#benchmarkView .plot{width:100%;height:320px}.benchResults{margin-top:12px;padding:12px;min-width:0}
+.benchResults th,.benchResults td{white-space:nowrap}.benchResults th:first-child{white-space:normal;overflow-wrap:anywhere;min-width:95px}
+.benchExportSettings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.benchExportSettings .exportCard{margin:0}.benchExportSettings h3,.benchExportSettings p{overflow-wrap:anywhere}.benchExportSettings p{margin:3px 0}
+@media(max-width:850px){#benchmarkView{width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0;padding:12px}#benchmarkView :is(button,summary,select){min-height:44px}.benchBody{grid-template-columns:minmax(0,1fr)}#benchmarkView .plot{height:225px}}
+</style>
+<dialog id="benchmarkView" class="panel" aria-labelledby="benchTitle">
+  <div class="chartHead"><div><div class="eyebrow">تومن مرکب</div><h2 id="benchTitle">مقایسهٔ سناریوها</h2></div><div class="toolbar" id="benchToolbar"><button id="benchCompare" type="button">مقایسه</button><button id="benchChain" type="button">ترکیب</button><button type="button" id="benchClose" autofocus>بازگشت به محاسبه</button></div></div>
+  <p class="muted benchIntro" id="benchIntro"></p>
+  <div class="toolbar benchActions"><small id="benchCount" class="muted"></small><button id="benchTransfer" type="button">انتقال همه به ترکیب</button></div>
+  <div id="benchChoices" class="legend benchChoices" aria-label="انتخاب سناریو برای ویرایش"></div>
+  <p id="benchEmpty" class="muted" hidden><button id="benchStart" type="button">ساخت اولین سناریو</button></p>
+  <div class="benchBody" id="benchBody">
+    <section class="panel benchEditor" aria-labelledby="benchEditTitle"><h3 id="benchEditTitle">ویرایش سناریو</h3>
+      <label class="field">نام<input id="benchName" maxlength="48" dir="auto"></label>
+      <small id="benchIncoming"></small><div class="toolbar" id="benchOrder"><button id="benchEarlier">قبل‌تر</button><button id="benchLater">بعدتر</button></div>
+      <details id="benchInputs"><summary>تنظیمات</summary><div id="benchFields" class="benchFields"></div></details>
+      <p id="benchError" class="error" role="status" hidden></p>
+      <div class="toolbar"><button type="button" class="primary" id="benchCopy">کپی سناریو</button><button type="button" id="benchDelete">حذف</button></div>
+    </section>
+    <div><section class="panel chart"><div class="chartHead"><div><h3>مسیر رشد سرمایه</h3><small id="benchUnit" class="muted"></small></div><div class="toolbar" id="benchTools"><label class="benchMetric">نمایش<select id="benchMetric"><option value="real">قدرت خرید</option><option value="base">موجودی اسمی</option></select></label></div></div>
+      <svg id="benchPlot" class="plot" xmlns="http://www.w3.org/2000/svg" role="img"></svg>
+      <small id="benchHint">هر خط در پایان مدت خودش تمام می‌شود. برای آزمودن نرخ دیگری، یک کپی بساز و نرخش را عوض کن.</small></section>
+      <section class="panel benchResults"><h3>نتایج پایان دوره</h3><small id="benchNote">پایان دوره‌های متفاوت را مستقیم رتبه‌بندی نکن؛ مدت و خالص آورده را هم در نظر بگیر.</small><div class="scroll" tabindex="0" aria-label="جدول نتایج مقایسه"><table><caption class="sr">نتایج پایان دوره به تومان</caption><thead><tr><th scope="col" id="benchHead">سناریو</th><th scope="col">مدت · سال</th><th scope="col">موجودی اسمی</th><th scope="col">قدرت خرید</th><th scope="col" id="benchFlow">خالص آورده</th><th scope="col">سود/زیان اسمی</th></tr></thead><tbody id="benchRows"></tbody></table></div></section>
+    </div>
+  </div>
+</dialog>
+<dialog id="benchPrompt" class="panel" aria-labelledby="promptTitle"><h2 id="promptTitle"></h2><p id="promptText"></p><div class="toolbar" id="promptActions"></div></dialog>
+<script id="benchmark">
+function compareScenario({fields:f,manual},incoming){
+  const number=(key,optional=false)=>optional&&!f[key].trim()?0:parse(f[key]);
+  const n=number('years');
+  if(!(n>0&&n<=1000))throw new Error('مدت باید بیشتر از صفر و حداکثر هزار سال باشد.');
+  if(!['fixed','manual'].includes(f.mode))throw new Error('روش ورود تورم معتبر نیست.');
+  const p=incoming??number('principal'), m=number('monthly',true), r=number('rate'), g=number('cashGrowth',true);
+  if(!Number.isFinite(p)||(incoming===undefined&&p<0))throw new Error('سرمایهٔ اولیه باید صفر یا بیشتر باشد.');
+  if(!Number.isFinite(m))throw new Error('واریز یا برداشت ماهانه را به‌صورت عدد وارد کن.');
+  if(!Number.isFinite(r))throw new Error('نرخ سود اسمی را به‌صورت عدد وارد کن.');
+  if(!Number.isFinite(g)||g<=-100)throw new Error('رشد سالانهٔ واریز یا برداشت باید بیشتر از منفی ۱۰۰٪ باشد.');
+  const inflation=Array.from({length:Math.ceil(n)},(_,i)=>{
+    const value=f.mode==='manual'?parse(manual[i]??f.fixed):number('fixed');
+    if(!Number.isFinite(value)||value<=-100){
+      const year=f.mode==='manual'?` سال ${new Intl.NumberFormat('fa-IR').format(i+1)}`:'';
+      throw new Error(`تورم${year} باید بیشتر از منفی ۱۰۰٪ باشد.`);
+    }
+    return value;
+  });
+  return model(p,m,n,r,0,number('frequency'),inflation,g,incoming!==undefined);
+}
+function combine(stages,start){
+  let base=parse(start), paid=base, year=0, index=1;
+  if(!Number.isFinite(base)||base<0)throw new Error('سرمایهٔ شروع باید صفر یا بیشتر باشد.');
+  return stages.map((scenario,i)=>{
+    try{
+      if(!scenario.name.trim())throw new Error('نام مرحله را وارد کن.');
+      const local=compareScenario(scenario,base), rows=local.map(r=>{
+        const total=paid+(r.paid-base), real=r.real/index;
+        if(![total,real,r.base-total].every(Number.isFinite))throw new Error('نتیجه از ظرفیت عددی مرورگر خارج است.');
+        return {...r,year:year+r.year,real,paid:total,profit:r.base-total};
+      });
+      for(let j=1;j<local.length;j++)index*=(1+local[j].inflation/100)**(local[j].year-local[j-1].year);
+      if(!Number.isFinite(index)||!index)throw new Error('شاخص تورم خارج از محدوده است.');
+      const end=rows.at(-1);
+      const result={scenario,rows,duration:local.at(-1).year,flow:local.at(-1).paid-base,gain:local.at(-1).profit};
+      ({base,paid,year}=end);return result;
+    }catch(e){e.stage=i;throw e;}
+  });
+}
+function comparisonCsv(items,chain=false){
+  const name=v=>'"'+(/^[\s\uFEFF]*[=+@-]|^[\x09\x0D\x0A]/.test(v)?"'":'')+v.replace(/"/g,'""')+'"';
+  const header='\ufeff'+(chain?'شماره مرحله,مرحله,سال از شروع زنجیره':'سناریو,سال')+',موجودی اسمی (تومان),قدرت خرید (تومان امروز),خالص آورده (تومان),سود/زیان اسمی (تومان),تورم (درصد)';
+  const row=(label,r)=>[label,r.year,r.base,r.real,r.paid,r.profit,r.inflation].join(',');
+  const lines=items.flatMap(({scenario,rows},i)=>rows.slice(chain&&i?1:0).map(r=>row((chain?`${i+1},`:'')+name(scenario.name),r)));
+  if(chain)lines.push(row(',کل زنجیره',{...items.at(-1).rows.at(-1),inflation:null}));
+  return [header,...lines].join(String.fromCharCode(13,10));
+}
+function comparisonCopies(stages,start){
+  const copies=structuredClone(stages);
+  for(const copy of copies){
+    copy.fields.principal=start;
+    compareScenario(copy);
+  }
+  return copies;
+}
+function setupComparison(){
+  const dialog=$('benchmarkView'), content=$('benchBody'), inputs=$('benchInputs'), plot=$('benchPlot'), editor=$('benchFields');
+  const keys=savedFields.filter(key=>key!=='delta'), max=10;
+  const colors=['#89eab5','#f5ce87','#9fbcff','#eca9cb','#74dbea','#ff9d81','#c7adff','#d6e58d','#9ad4a9','#e8af70'];
+  const fields={principal:'سرمایه اولیه · تومان',monthly:'واریز/برداشت ماهانه · تومان',cashGrowth:'رشد سالانهٔ واریز/برداشت · ٪',years:'مدت · سال',rate:'نرخ سود اسمی سالانه · ٪',frequency:'مرکب‌شدن',mode:'روش ورود تورم',fixed:'تورم سالانه · ٪'};
+  const seriesTitle={real:'قدرت خرید · به تومان امروز',base:'موجودی اسمی · تومان'};
+  const element=(tag,text,className)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(className)el.className=className;return el};
+  const launch=(id,label,path)=>{
+    const b=element('button',label);b.id=id;b.type='button';
+    b.insertAdjacentHTML('afterbegin',`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`);return b;
+  };
+  const opener=launch('benchOpen','مقایسه','M3 19V5M3 19H21M6 14l5-6 4 3 6-7M6 9l5 5 4-2 6 4');
+  const chainOpen=launch('chainOpen','ترکیب','M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2');
+  const mainExport=$('chart').querySelector('.exportMenu'), menu=mainExport.cloneNode(true);
+  mainExport.before(opener,chainOpen);
+  const exportButtons=[...menu.querySelectorAll('button')];
+  exportButtons.forEach((b,i)=>b.id=['benchCsv','benchPng','benchPdf'][i]);
+  $('benchTools').append(menu);
+  let scenarios=[], selected=0, items=[], exporting=false, chain=false, start='', key, activeOpener;
+  const lastValid=new WeakMap(), drafts=new Map();
+  const storage=mode=>mode?'tokab:chain:v1':'tokab:benchmark:v1';
+  const current=()=>scenarios[selected];
+  const swatch=color=>{const el=element('i',null,'benchSwatch');el.style.setProperty('--series',color);el.setAttribute('aria-hidden','true');return el};
+  function restore(mode){
+    const id=storage(mode);
+    if(drafts.has(id))return drafts.get(id);
+    const state={scenarios:[],selected:0,metric:'real',start:''};
+    try{
+      const saved=JSON.parse(localStorage.getItem(id));
+      if(!Array.isArray(saved?.scenarios))return null;
+      for(const scenario of saved.scenarios.slice(0,max)){
+        if(typeof scenario?.name!=='string'||!scenario.name.trim()||scenario.name.length>48||!keys.every(k=>typeof scenario.fields?.[k]==='string')||!scenario.manual||typeof scenario.manual!=='object')continue;
+        try{compareScenario(scenario,mode?0:undefined);state.scenarios.push(scenario);lastValid.set(scenario,structuredClone(scenario));}catch{}
+      }
+      state.metric=saved.metric==='base'?'base':'real';
+      state.start=typeof saved.start==='string'?saved.start:'';
+      state.selected=Number.isInteger(saved.selected)?Math.max(0,Math.min(saved.selected,state.scenarios.length-1)):0;
+      if(mode&&state.scenarios.length)combine(state.scenarios,state.start);
+      return state;
+    }catch{return null;}
+  }
+  function persist(){
+    const state={scenarios,selected,metric:$('benchMetric').value,start};
+    drafts.set(key,state);
+    if(chain&&items.some(x=>!x.rows.length))return;
+    try{localStorage.setItem(key,JSON.stringify({...state,scenarios:scenarios.map(x=>lastValid.get(x)).filter(Boolean)}));}catch{}
+  }
+  function snapshot(){return {name:`سناریو ${yearText(scenarios.length+1)}`,fields:Object.fromEntries(keys.map(id=>[id,$(id).value])),manual:Object.fromEntries(manualValues)};}
+  function numberedName(){let i=1;while(scenarios.some(s=>s.name===`سناریو ${yearText(i)}`))i++;return `سناریو ${yearText(i)}`;}
+  const fixedInputs={};
+  for(const id of keys){
+    const label=element('label',fields[id],'field'), src=$(id), input=src.cloneNode(true);
+    input.removeAttribute('aria-describedby');input.removeAttribute('aria-invalid');input.id='benchField-'+id;input.dataset.field=id;
+    label.append(input);editor.append(label);fixedInputs[id]=input;
+  }
+  const manual=element('details',null,'benchManual');manual.append(element('summary','تورم سال‌به‌سال · ٪'));
+  const manualFields=element('div',null,'benchFields');manual.append(manualFields);editor.append(manual);
+  function syncInflation(){
+    const f=current().fields,n=parse(f.years), show=f.mode==='manual';
+    manual.hidden=!show;fixedInputs.fixed.parentElement.hidden=show;
+    const count=show&&n>0&&n<=1000?Math.ceil(n):0;
+    while(manualFields.children.length>count)manualFields.lastElementChild.remove();
+    for(let i=manualFields.children.length;i<count;i++){
+      const label=element('label',`سال ${yearText(i+1)}`,'field'), input=element('input');
+      input.dir='ltr';input.inputMode='decimal';input.dataset.year=i;input.value=current().manual[i]??f.fixed;
+      label.append(input);manualFields.append(label);
+    }
+  }
+  function select(index,openInputs=false){
+    selected=index;
+    if(current()){
+      $('benchName').value=current().name;
+      for(const id of keys)fixedInputs[id].value=current().fields[id];
+      fixedInputs.principal.parentElement.hidden=chain&&selected!==0;
+      if(chain)fixedInputs.principal.value=start;
+      manualFields.replaceChildren();syncInflation();
+    }
+    if(openInputs)inputs.open=true;
+    refresh();persist();
+  }
+  function refresh(){
+    content.hidden=!scenarios.length;$('benchEmpty').hidden=!!scenarios.length;
+    $('benchCopy').disabled=scenarios.length>=max;
+    $('benchCount').textContent=`${yearText(scenarios.length)} از ${yearText(max)} ${chain?'مرحله':'سناریو'}`;
+    let error='';
+    let invalid=-1;
+    if(chain){
+      try{items=combine(scenarios,start).map((item,i)=>({...item,color:colors[i]}));
+        for(const x of items)lastValid.set(x.scenario,structuredClone(x.scenario));
+      }catch(e){invalid=e.stage??0;error=`مرحلهٔ ${yearText(invalid+1)}: ${e.message}`;items=scenarios.map((scenario,i)=>({scenario,color:colors[i],rows:[]}));}
+    }else items=scenarios.map((scenario,i)=>{
+      const color=colors[i];
+      try{
+        const rows=compareScenario(scenario);
+        if(!scenario.name.trim())throw new Error('برای سناریو نام وارد کن.');
+        lastValid.set(scenario,structuredClone(scenario));return {scenario,color,rows};
+      }catch(e){if(i===selected)error=e.message;return {scenario,color,rows:[]};}
+    });
+    const choices=$('benchChoices');
+    while(choices.children.length>items.length)choices.lastElementChild.remove();
+    items.forEach(({scenario,color,rows},i)=>{
+      let b=choices.children[i];
+      if(!b){b=element('button');b.type='button';b.onclick=()=>select(i);choices.append(b);}
+      b.setAttribute('aria-pressed',String(i===selected));
+      b.replaceChildren(swatch(color),document.createTextNode((chain?`${yearText(i+1)} · `:'')+(scenario.name.trim()||'بدون نام')+(!rows.length&&(!chain||invalid===i)?' · ورودی نامعتبر':'')));
+    });
+    $('benchEarlier').disabled=selected===0;$('benchLater').disabled=selected>=scenarios.length-1;
+    $('benchIncoming').hidden=!chain||!selected;
+    if(chain&&selected)$('benchIncoming').textContent=`از مرحلهٔ قبل: ${items[selected]?.rows.length?money(items[selected].rows[0].base)+' تومان':'—'}`;
+    $('benchTransfer').disabled=!items.length||items.some(x=>!x.rows.length);
+    $('benchError').hidden=!error;$('benchError').textContent=error;
+    $('benchName').toggleAttribute('aria-invalid',!!current()&&!current().name.trim());
+    exportButtons.forEach(b=>b.disabled=exporting||!items.length||items.some(x=>!x.rows.length));
+    const table=$('benchRows');
+    table.replaceChildren(...items.map(({scenario,color,rows,duration,flow,gain},i)=>{
+      const tr=element('tr'), th=element('th');th.scope='row';th.append(swatch(color),document.createTextNode((chain?`${yearText(i+1)} · `:'')+(scenario.name.trim()||'بدون نام')));tr.append(th);
+      const end=rows.at(-1);
+      if(end)tr.append(element('td',yearText(duration??end.year)),...[end.base,end.real,flow??end.paid,gain??end.profit].map(v=>element('td',money(v))));
+      else{const invalid=element('td',chain?'محاسبه متوقف شد':'ورودی‌ها را اصلاح کن');invalid.colSpan=5;tr.append(invalid);}
+      return tr;
+    }));
+    if(chain&&items.at(-1)?.rows.length){
+      const end=items.at(-1).rows.at(-1), tr=element('tr',null,'benchTotal');
+      tr.append(element('th','کل زنجیره'),element('td',yearText(end.year)),...[end.base,end.real,end.paid,end.profit].map(v=>element('td',money(v))));
+      table.append(tr);
+    }
+    drawComparison(plot);
+  }
+  function add(scenario){
+    if(scenarios.length>=max)return;
+    scenario.name=numberedName();const index=chain&&scenarios.length?selected+1:scenarios.length;scenarios.splice(index,0,scenario);select(index,true);$('benchName').focus();$('benchName').select();
+  }
+  function onEdit(e){
+    if(e.isComposing)return;
+    const el=e.target, scenario=current();
+    if(el===$('benchName'))scenario.name=el.value;
+    else if(el.dataset.field||el.dataset.year!==undefined){
+      if(el instanceof HTMLInputElement)formatInput(el);
+      if(chain&&el.dataset.field==='principal')start=el.value;
+      else if(el.dataset.field)scenario.fields[el.dataset.field]=el.value;
+      else scenario.manual[el.dataset.year]=el.value;
+      if(['years','mode'].includes(el.dataset.field))syncInflation();
+    }else if(el!==$('benchMetric'))return;
+    refresh();persist();
+  }
+  function drawComparison(svg,report=false){
+    const metric=$('benchMetric').value, title=seriesTitle[metric];
+    $('benchUnit').textContent=title;svg.setAttribute('aria-label',`نمودار مقایسه: ${title}`);
+    const valid=items.filter(x=>x.rows.length);
+    if(!valid.length){svg.replaceChildren();return;}
+    const end=Math.max(...valid.map(z=>z.rows.at(-1).year));
+    const w=report?900:svg.clientWidth||600,h=report?326:svg.clientHeight||280,left=report?135:w<420?82:108,right=22,bottom=h-38,top=16;
+    let lo=0,hi=0;
+    for(const z of valid)for(const r of z.rows){lo=Math.min(lo,r[metric]);hi=Math.max(hi,r[metric]);}
+    if(lo===hi)hi=1;
+    const scale=Math.max(-lo,hi), min=lo/scale,max=hi/scale;
+    const x=t=>left+(w-left-right)*(t/end), y=v=>bottom-(bottom-top)*(v/scale-min)/(max-min);
+    svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+    svg.style.direction='ltr';
+    const lines=[];
+    for(let i=0;i<=4;i++){
+      const v=(min*(4-i)/4+max*i/4)*scale,Y=bottom-(bottom-top)*i/4;
+      lines.push(`<line class="grid" x1="${left}" x2="${w-right}" y1="${Y}" y2="${Y}"/><text x="${left-7}" y="${Y+4}" text-anchor="end">${Math.abs(v)>=1e13?sci.format(v):compact.format(v)}</text>`);
+    }
+    const step=Math.max(1,Math.ceil(end/(w<420?4:7))),ticks=[0];
+    for(let t=step;t<end;t+=step)if(x(end)-x(t)>43)ticks.push(t);
+    ticks.push(end);
+    for(const t of ticks)lines.push(`<text x="${x(t)}" y="${bottom+19}" text-anchor="${t===end?'end':'middle'}">${t&&t<1e-8?sci.format(t):yearText(t)}</text>`);
+    lines.push(`<text x="${(left+w-right)/2}" y="${h-3}" text-anchor="middle">سال</text>`);
+    if(chain){
+      const points=valid.flatMap(({rows},i)=>rows.slice(i?1:0).map(r=>`${x(r.year)},${y(r[metric])}`));
+      lines.push(`<polyline points="${points.join(' ')}" fill="none" stroke="#e1eee6" stroke-width="5" opacity=".35" stroke-linejoin="round"/>`);
+    }
+    for(const {color,rows} of valid){
+      const last=rows.at(-1);
+      lines.push(`<polyline points="${rows.map(r=>`${x(r.year)},${y(r[metric])}`).join(' ')}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/><circle cx="${x(last.year)}" cy="${y(last[metric])}" r="3" fill="${color}"/>`);
+    }
+    svg.innerHTML=lines.join('');
+  }
+  async function exportComparison(kind){
+    const file=exportFilename(kind).replace('tokab-',chain?'tokab-chain-':'tokab-benchmark-');menu.open=false;
+    if(kind==='csv'){download(comparisonCsv(items,chain),'text/csv;charset=utf-8',file);return;}
+    exporting=true;exportButtons.forEach(b=>b.disabled=true);
+    const report=element('section',null,'exportReport');
+    try{
+      const top=element('div',null,'exportTop');top.append(element('h1',chain?'گزارش ترکیب توکب':'گزارش مقایسهٔ توکب'),element('div',new Intl.DateTimeFormat('fa-IR').format(new Date()),'exportMeta'));
+      const chart=element('div',null,'exportCard exportChart'), legend=element('div',null,'exportLegend');
+      for(const {scenario,color} of items){const label=element('span');label.append(swatch(color),document.createTextNode(scenario.name.trim()));legend.append(label);}
+      const svg=plot.cloneNode(false);svg.removeAttribute('id');drawComparison(svg,true);
+      chart.append(element('h2',seriesTitle[$('benchMetric').value]),legend,svg);
+      const results=element('div',null,'exportCard'), table=$('benchRows').closest('table').cloneNode(true);
+      table.tBodies[0].removeAttribute('id');table.className='exportTable';
+      results.append(element('h2','نتایج پایان دوره · تومان'),table);
+      const summaries=element('div',null,'benchExportSettings');
+      for(const {scenario,rows} of items){
+        const f=scenario.fields, box=element('div',null,'exportCard');box.append(element('h3',scenario.name.trim()));
+        for(const [id,label] of Object.entries(fields)){
+          if(id==='fixed'&&f.mode==='manual')continue;
+          const value=chain&&id==='principal'?money(rows[0].base):id==='frequency'||id==='mode'?[...$(id).options].find(o=>o.value===f[id]).textContent:formatEntry(f[id]||'0');
+          box.append(element('p',`${label}: ${value}`));
+        }
+        if(f.mode==='manual'){
+          const rates=rows.slice(1).map(r=>r.inflation);
+          const detail=rates.length<=12?rates.map(pct).join('، '):`کمینه ${pct(Math.min(...rates))}، بیشینه ${pct(Math.max(...rates))}؛ جزئیات در CSV`;
+          box.append(element('p',`تورم سال‌به‌سال: ${detail}`));
+        }
+        summaries.append(box);
+      }
+      report.append(top,chart,results,element('h2','خلاصهٔ تنظیمات'),summaries,element('p',chain?'موجودی اسمی منتقل می‌شود. قدرت خرید به تومان امروز است. مالیات و کارمزد لحاظ نشده‌اند.':'هر خط در پایان مدت خودش تمام می‌شود. مالیات و کارمزد لحاظ نشده‌اند.','exportFooter'));
+      document.body.append(report);
+      await document.fonts.ready;
+      const canvas=await html2canvas(report,{backgroundColor:'#101614',scale:1.35,logging:false,windowWidth:1400,windowHeight:report.scrollHeight});
+      if(kind==='pdf'){
+        const {width,height}=canvas,s=Math.min(.75,14400/Math.max(width,height)),w=width*s,h=height*s;
+        const pdf=new window.jspdf.jsPDF({orientation:w>h?'landscape':'portrait',unit:'pt',format:[w,h],compress:true});
+        pdf.addImage(canvas.toDataURL('image/png'),'PNG',0,0,w,h,undefined,'FAST');
+        pdf.setProperties({title:chain?'گزارش ترکیب توکب':'گزارش مقایسهٔ توکب'});download(pdf.output('blob'),'application/pdf',file);
+      }else{
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+        if(!blob)throw new Error('PNG');
+        download(blob,'image/png',file);
+      }
+    }catch{$('benchError').hidden=false;$('benchError').textContent='ساخت فایل ناموفق بود. دوباره تلاش کن.';}
+    finally{report.remove();exporting=false;exportButtons.forEach(b=>b.disabled=!items.length||items.some(x=>!x.rows.length));}
+  }
+  function open(mode,state=restore(mode)){
+    chain=mode;key=storage(mode);menu.open=false;
+    if(!state){const first=snapshot();state={scenarios:[first],selected:0,start:first.fields.principal,metric:'real'};}
+    ({scenarios,selected,start}=state);$('benchMetric').value=state.metric;
+    $('benchCompare').setAttribute('aria-pressed',String(!chain));$('benchChain').setAttribute('aria-pressed',String(chain));
+    $('benchTitle').textContent=chain?'ترکیب سناریوها':'مقایسهٔ سناریوها';
+    $('benchIntro').textContent=chain?'موجودی اسمی هر مرحله، سرمایهٔ مرحلهٔ بعد است. تورم از شروع زنجیره حساب می‌شود؛ واریزها و رشد سالانه از ابتدای هر مرحله.':'برای دیدن اثر یک تغییر، سناریو را کپی کن و فقط همان ورودی را عوض کن. سناریوها در همین مرورگر ذخیره می‌شوند.';
+    $('benchHint').textContent=chain?'هر رنگ یک مرحله است. نقطه‌ها پایان مراحل را نشان می‌دهند.':'هر خط در پایان مدت خودش تمام می‌شود.';
+    $('benchNote').textContent=chain?'در هر مرحله فقط خالص واریز یا برداشت همان مرحله آمده. ردیف کل، سرمایهٔ شروع را هم یک‌بار حساب می‌کند.':'مدت و خالص آورده را هم در نظر بگیر؛ پایان دوره‌های متفاوت را مستقیم رتبه‌بندی نکن.';
+    $('benchHead').textContent=chain?'مرحله':'سناریو';$('benchFlow').textContent=chain?'خالص جریان / آوردهٔ کل':'خالص آورده';
+    $('benchEditTitle').textContent=chain?'ویرایش مرحله':'ویرایش سناریو';$('benchCopy').textContent=chain?'کپی مرحله':'کپی سناریو';
+    $('benchStart').textContent=chain?'ساخت اولین مرحله':'ساخت اولین سناریو';
+    $('benchTransfer').textContent=chain?'انتقال همه به مقایسه':'انتقال همه به ترکیب';
+    $('benchOrder').hidden=!chain;
+    fixedInputs.principal.parentElement.firstChild.textContent=chain?'سرمایهٔ شروع زنجیره · تومان':fields.principal;
+    if(!dialog.open){activeOpener=chain?chainOpen:opener;dialog.showModal();}
+    dialog.scrollTop=0;select(selected);
+  }
+  opener.onclick=$('benchCompare').onclick=()=>open(false);
+  chainOpen.onclick=$('benchChain').onclick=()=>open(true);
+  $('benchClose').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{menu.open=false;activeOpener.focus();});
+  const prompt=$('benchPrompt');
+  for(const d of [dialog,prompt])d.addEventListener('click',e=>{
+    if(e.target!==d)return;
+    const r=d.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
+  });
+  function ask(title,text,actions){
+    $('promptTitle').textContent=title;$('promptText').textContent=text;
+    const cancel=element('button','انصراف');cancel.onclick=()=>prompt.close();
+    $('promptActions').replaceChildren(cancel,...actions.map(([label,action,style])=>{
+      const b=element('button',label,style);b.onclick=()=>{prompt.close();action();};return b;
+    }));prompt.showModal();cancel.focus();
+  }
+  $('benchStart').onclick=()=>{const first=snapshot();start=first.fields.principal;add(first);};
+  $('benchCopy').onclick=()=>add(structuredClone(current()));
+  $('benchDelete').onclick=()=>ask(chain?'حذف مرحله؟':'حذف سناریو؟',`«${current().name}» حذف می‌شود. این کار قابل بازگشت نیست.`,[['حذف',()=>{
+    scenarios.splice(selected,1);select(Math.max(0,Math.min(selected,scenarios.length-1)));
+    ($('benchChoices').children[selected]||$('benchStart')).focus();
+  },'benchDanger']]);
+  function move(step){
+    const next=selected+step;if(next<0||next>=scenarios.length)return;
+    [scenarios[selected],scenarios[next]]=[scenarios[next],scenarios[selected]];select(next);
+  }
+  $('benchEarlier').onclick=()=>move(-1);$('benchLater').onclick=()=>move(1);
+  $('benchTransfer').onclick=()=>{
+    const saved=restore(!chain), prior=saved?.scenarios||[], first=chain?start:scenarios[0].fields.principal;
+    const transfer=append=>{
+      try{
+        const copies=chain?comparisonCopies(scenarios,start):structuredClone(scenarios);
+        const state={scenarios:[...(append?prior:[]),...copies],start:append?saved.start:first,selected:append?prior.length:0,metric:saved?.metric||'real'};
+        if(!chain)combine(state.scenarios,state.start);
+        open(!chain,state);
+      }catch(e){ask('انتقال انجام نشد',e.message,[]);}
+    };
+    const actions=[], fits=prior.length+scenarios.length<=max;
+    if(prior.length&&fits)actions.push(['افزودن به انتها',()=>transfer(true)]);
+    actions.push([prior.length?'جایگزینی همه':'انتقال همه',()=>transfer(false),prior.length?'benchDanger':'']);
+    const note=prior.length&&!fits?'افزودن از سقف ۱۰ مورد می‌گذرد. ':'';
+    const replace=prior.length?'با جایگزینی، موارد قبلی حذف می‌شوند. ':'';
+    const amount=money(parse(first));
+    const detail=chain?`سرمایهٔ اولیهٔ هر سناریوی منتقل‌شده: ${amount} تومان، برابر با سرمایهٔ شروع ترکیب.`:
+      `${prior.length&&fits?`با افزودن، سرمایهٔ شروع ${money(parse(saved.start))} تومان می‌ماند. `:''}شروع زنجیرهٔ جدید: ${amount} تومان. سرمایهٔ اولیهٔ بقیهٔ سناریوها نادیده گرفته می‌شود.`;
+    ask($('benchTransfer').textContent,note+replace+detail,actions);
+  };
+  dialog.addEventListener('input',onEdit);dialog.addEventListener('compositionend',onEdit);
+  dialog.addEventListener('beforeinput',e=>{
+    const el=e.target, at=el.selectionStart;
+    if(!(el instanceof HTMLInputElement)||el===$('benchName')||at!==el.selectionEnd)return;
+    if(e.inputType==='deleteContentBackward'&&el.value[at-1]==='٬')el.setSelectionRange(at-1,at-1);
+    if(e.inputType==='deleteContentForward'&&el.value[at]==='٬')el.setSelectionRange(at+1,at+1);
+  });
+  exportButtons.forEach((b,i)=>b.onclick=()=>exportComparison(['csv','png','pdf'][i]));
+  new ResizeObserver(()=>{if(dialog.open)drawComparison(plot);}).observe(plot);
+}
+setupComparison();
 </script></body></html>
