@@ -7,6 +7,14 @@ assert.deepEqual([...frequencyOptions.matchAll(/<option value="(\d+)" selected>/
 assert.ok(!html.includes('id="svgDownload"'),'SVG export should be removed');
 assert.ok(html.includes('id="pngDownload"')&&html.includes('id="pdfDownload"'),'PNG and PDF exports must exist');
 const code=html.match(/<script id="engine">([\s\S]*?)<\/script>/)[1];
+const display=vm.runInNewContext(html.slice(html.indexOf('const $=id=>'),html.indexOf('const series=['))+';({money,pct})');
+assert.equal(display.money(1e12),'۱ همت');
+assert.equal(display.money(1.23e15),'۱٬۲۳۰ همت');
+assert.equal(display.money(1.23e18),'۱٬۲۳۰٬۰۰۰ همت');
+assert.equal(display.money(5e7),'~۵۰٬۰۰۰٬۰۰۰');
+assert.match(display.pct(-1e20),/۱۰\u200e\^\u200e۲۰\u200e٪/);
+assert.equal(display.money(1234),'~۱٬۲۳۴');
+assert.ok(html.includes('function toggleMoney')&&!html.includes('if(e.target!==d)return'));
 const c=vm.runInNewContext(code+'\n;({model, parse, formatEntry, compoundingRates, exportFilename})');
 for(const type of ['csv','png','pdf'])assert.equal(c.exportFilename(type,new Date(2026,0,2,3,4,5)),`tokab-2026-01-02-03-04-05.${type}`);
 for(const [raw,formatted] of [['1234567890','۱٬۲۳۴٬۵۶۷٬۸۹۰'],['-001234.50','−۰۰۱٬۲۳۴٫۵۰'],['١٢٣٤.','۱٬۲۳۴٫'],['-','−'],['1.5e-2','۱٫۵e−۲'],['1,234','۱٬۲۳۴'],['۱۲۳٫۵۰','۱۲۳٫۵۰']]){

@@ -537,9 +537,23 @@ function model(p,m,n,r,d,f,inflation,cashGrowth=0,carried=false){
 </script>
 <script>
 'use strict';
-const $=id=>document.getElementById(id), fa=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:8}), cash=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}), compact=new Intl.NumberFormat('fa-IR',{notation:'compact',maximumFractionDigits:1}), sci=new Intl.NumberFormat('fa-IR',{notation:'scientific',maximumFractionDigits:3});
-const money=v=>Math.abs(v)>=1e15?sci.format(v):cash.format(v);
-const yearText=v=>fa.format(v), pct=v=>`${Math.abs(v)>=1e12?sci.format(v):fa.format(v)}٪`;
+const $=id=>document.getElementById(id), fa=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:8}), cash=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}), compact=new Intl.NumberFormat('fa-IR',{notation:'compact',maximumFractionDigits:1}), scientific=new Intl.NumberFormat('fa-IR',{notation:'scientific',maximumFractionDigits:3});
+// Keep the Persian base and exponent in LTR order even inside RTL tables and SVG labels.
+const sci={format:v=>'\u200e'+scientific.format(v).replace('^','\u200e^\u200e')+'\u200e'};
+const همت=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:2});
+const moneyExact=v=>fa.format(v);
+const money=v=>{
+  const n=Math.abs(v), sign=v<0?'−':'';
+  if(n>=1e12)return `${sign}${همت.format(n/1e12)} همت`;
+  if(n>=1e8)return cash.format(v);
+  return `~${cash.format(v)}`;
+};
+const setMoney=(el,v)=>{el.textContent=money(v);el.dataset.exact=moneyExact(v);el.classList.add('moneyValue');el.tabIndex=0;};
+function toggleMoney(el){if(!el?.dataset.exact)return;const shown=el.textContent;el.textContent=el.dataset.exact;el.dataset.exact=shown;el.classList.toggle('exact');}
+const moneyHtml=v=>`<span class="moneyValue" tabindex="0" data-exact="${moneyExact(v)}">${money(v)}</span>`;
+const elementMoney=(tag,v,className)=>{const el=document.createElement(tag);el.textContent=money(v);if(className)el.className=className;el.classList.add('moneyValue');el.tabIndex=0;el.dataset.exact=moneyExact(v);return el;};
+const yearText=v=>fa.format(v), pct=v=>`${Math.abs(v)>=1e12?sci.format(v):pctBase(v)}٪`;
+const pctBase=v=>fa.format(v);
 const series=[['base','موجودی اسمی','#89eab5'],['real','قدرت خرید','#f5ce87'],['paid','خالص آورده','#aebfb7'],['low','نرخ پایین‌تر','#9fbcff'],['high','نرخ بالاتر','#eca9cb']];
 const settings=$('settings'), manualValues=new Map(), muted=new Set();
 const storageKey='tokab:settings:v1', previousStorageKey='compound-panel:settings:v1';
@@ -602,9 +616,9 @@ function update(){
   const periodText=Number.isFinite(period)?`نرخ هر ${frequencyLabels[frequency]||'دوره'}: ${pct(period)} از موجودی همان لحظه.`:'نرخ هر دوره: —';
   $('rateSplit').textContent=periodText;
   const comparisons=[1,2,4,12,365].map(f=>{const x=compoundingRates(rate,f);return [f,frequencyLabels[f],x.effective,Number.isFinite(x.effective)?1000000*(1+x.effective/100):NaN]});
-  $('compare').innerHTML=comparisons.map(([f,label,effect,balance])=>`<tr class="${f===frequency?'selected':''}"><th>${label}</th><td>${Number.isFinite(effect)?pct(effect):'—'}</td><td>${Number.isFinite(balance)?money(balance):'—'}</td></tr>`).join('');
+  $('compare').innerHTML=comparisons.map(([f,label,effect,balance])=>`<tr class="${f===frequency?'selected':''}"><th>${label}</th><td>${Number.isFinite(effect)?pct(effect):'—'}</td><td>${Number.isFinite(balance)?moneyHtml(balance):'—'}</td></tr>`).join('');
   const monthlyExample=compoundingRates(24,12), monthOne=1000000*(1+monthlyExample.period/100), monthTwo=monthOne*(1+monthlyExample.period/100), secondInterest=monthTwo-monthOne;
-  $('stepExample').innerHTML=`<small>مثال آموزشی: نرخ اسمی ۲۴٪ با مرکب ماهانه یعنی هر ماه ۲٪. یک میلیون تومان بعد از ماه اول <b>${money(monthOne)}</b> می‌شود؛ ماه دوم، سود ۲٪ روی این موجودی جدید است: <b>${money(secondInterest)}</b> سود، نه ۲۰٬۰۰۰ تومان. پایان سال: <b>${money(1000000*(1+monthlyExample.period/100)**12)}</b> تومان، یعنی بازده مؤثر ${pct(monthlyExample.effective)}.</small>`;
+  $('stepExample').innerHTML=`<small>مثال آموزشی: نرخ اسمی ۲۴٪ با مرکب ماهانه یعنی هر ماه ۲٪. یک میلیون تومان بعد از ماه اول <b>${moneyHtml(monthOne)}</b> می‌شود؛ ماه دوم، سود ۲٪ روی این موجودی جدید است: <b>${moneyHtml(secondInterest)}</b> سود، نه ۲۰٬۰۰۰ تومان. پایان سال: <b>${moneyHtml(1000000*(1+monthlyExample.period/100)**12)}</b> تومان، یعنی بازده مؤثر ${pct(monthlyExample.effective)}.</small>`;
   settings.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
   const n=parse($('years').value);
   syncManual(n>0&&n<=1000?Math.ceil(n):0);
@@ -614,13 +628,13 @@ function update(){
     const r=read('rate','نرخ سود سالانه'), d=read('delta','دامنهٔ نرخ',{optional:true,min:0}), g=read('cashGrowth','رشد سالانهٔ واریز/برداشت',{optional:true,min:-100,exclusive:true});
     rows=model(read('principal','سرمایه اولیه',{min:0}),read('monthly','واریز ماهانه',{optional:true}),years,r,d,Number($('frequency').value),rates,g);
     const end=rows.at(-1);
-    for(const [id,key] of [['nominal','base'],['real','real'],['paid','paid'],['profit','profit']])$(id).value=money(end[key]);
+    for(const [id,key] of [['nominal','base'],['real','real'],['paid','paid'],['profit','profit']])setMoney($(id),end[key]);
     $('span').textContent=`از شروع تا ${yearText(years)} سال · نرخ پایه ${pct(r)} · تومان`;
     activeSeries=series.filter(([key])=>d||!['low','high'].includes(key)).map(([key,label,color])=>[key,key==='low'?`${label} (${pct(r-d)})`:key==='high'?`${label} (${pct(r+d)})`:label,color]);
     if(activeSeries.every(([key])=>muted.has(key)))muted.delete('base');
     columns=[['year','سال'],...activeSeries.map(([key,label])=>[key,label]),['profit','سود/زیان اسمی'],['inflation','تورم سالانه']];
     $('tableHead').innerHTML=`<tr>${columns.map(([,label])=>`<th scope="col">${label}</th>`).join('')}</tr>`;
-    $('tableBody').innerHTML=rows.map(row=>`<tr>${columns.map(([key])=>key==='year'?`<th scope="row">${row.year?yearText(row.year):'شروع'}</th>`:`<td>${key==='inflation'?(row[key]===null?'—':pct(row[key])):money(row[key])}</td>`).join('')}</tr>`).join('');
+    $('tableBody').innerHTML=rows.map(row=>`<tr>${columns.map(([key])=>key==='year'?`<th scope="row">${row.year?yearText(row.year):'شروع'}</th>`:`<td>${key==='inflation'?(row[key]===null?'—':pct(row[key])):moneyHtml(row[key])}</td>`).join('')}</tr>`).join('');
     renderLegend();$('error').textContent='';
     ['stats','chart','data'].forEach(id=>$(id).hidden=false);
     focusIndex=-1;draw();
@@ -783,6 +797,7 @@ body:has(#benchmarkView[open]){overflow:hidden}
 #benchToolbar button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
 #benchmarkView button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:480px){#benchFields{grid-template-columns:1fr}#benchmarkView .benchEditor{padding:12px}}
+.moneyValue{unicode-bidi:isolate;direction:ltr;cursor:pointer}.moneyValue:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 #benchPlot{cursor:crosshair;touch-action:pan-y}#benchTip{max-width:90%;overflow-wrap:anywhere;line-height:1.6}#benchTip span{white-space:normal}
 .exportReport :is(h1,h2,h3,p,label,small,th,td,strong,span){letter-spacing:normal;line-height:1.8;font-family:Vazirmatn,Tahoma,sans-serif}
 .exportReport .exportStat label,.exportReport .exportStat small,.exportReport .exportLegend,.exportReport .exportFooter,.exportReport .exportSetting,.exportReport .exportHelp{font-size:16px}
@@ -1019,13 +1034,13 @@ function setupComparison(){
     table.replaceChildren(...items.map(({scenario,color,rows,duration,flow,gain},i)=>{
       const tr=element('tr'), th=element('th');th.scope='row';th.append(swatch(color),document.createTextNode((chain?`${yearText(i+1)} · `:'')+(scenario.name.trim()||'بدون نام')));tr.append(th);
       const end=rows.at(-1);
-      if(end)tr.append(element('td',yearText(duration??end.year)),...[end.base,end.real,flow??end.paid,gain??end.profit].map(v=>element('td',money(v))));
+            if(end)tr.append(element('td',yearText(duration??end.year)),...[end.base,end.real,flow??end.paid,gain??end.profit].map(v=>elementMoney('td',v)));
       else{const invalid=element('td',chain?'محاسبه متوقف شد':'ورودی‌ها را اصلاح کن');invalid.colSpan=5;tr.append(invalid);}
       return tr;
     }));
     if(chain&&items.at(-1)?.rows.length){
       const end=items.at(-1).rows.at(-1), tr=element('tr',null,'benchTotal');
-      tr.append(element('th','کل زنجیره'),element('td',yearText(end.year)),...[end.base,end.real,end.paid,end.profit].map(v=>element('td',money(v))));
+      tr.append(element('th','کل زنجیره'),element('td',yearText(end.year)),...[end.base,end.real,end.paid,end.profit].map(v=>elementMoney('td',v)));
       table.append(tr);
     }
     drawComparison(plot);
@@ -1122,7 +1137,7 @@ function setupComparison(){
       for(const [label,value,unit,color] of cards){
         const card=element('div',null,'exportStat'), heading=element('label',label);
         if(color)heading.prepend(swatch(color));
-        card.append(heading,element('strong',money(value)),element('small',unit));stats.append(card);
+        card.append(heading,elementMoney('strong',value),element('small',unit));stats.append(card);
       }
       const chart=element('div',null,'exportCard exportChart'), legend=element('div',null,'exportLegend');
       for(const {scenario,color} of items){const label=element('span');label.append(swatch(color),document.createTextNode(scenario.name.trim()));legend.append(label);}
@@ -1186,11 +1201,6 @@ function setupComparison(){
   chainOpen.onclick=$('benchChain').onclick=()=>open(true);
   $('benchClose').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{menu.open=false;activeOpener.focus();});
   const prompt=$('benchPrompt');
-  for(const d of [dialog,prompt])d.addEventListener('click',e=>{
-    if(e.target!==d)return;
-    const r=d.getBoundingClientRect();
-    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
-  });
   function ask(title,text,actions){
     $('promptTitle').textContent=title;$('promptText').textContent=text;
     const cancel=element('button','انصراف');cancel.onclick=()=>prompt.close();
@@ -1245,5 +1255,7 @@ function setupComparison(){
   exportButtons.forEach((b,i)=>b.onclick=()=>exportComparison(['csv','png','pdf'][i]));
   new ResizeObserver(()=>{if(dialog.open)drawComparison(plot);}).observe(plot);
 }
+document.addEventListener('click',e=>{const el=e.target.closest?.('.moneyValue');if(el)toggleMoney(el);});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest?.('.moneyValue')){e.preventDefault();toggleMoney(e.target.closest('.moneyValue'));}});
 setupComparison();
 </script></body></html>
