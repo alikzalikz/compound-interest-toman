@@ -9,6 +9,18 @@ assert.ok(html.includes('id="pngDownload"')&&html.includes('id="pdfDownload"'),'
 const code=html.match(/<script id="engine">([\s\S]*?)<\/script>/)[1];
 const display=vm.runInNewContext(html.slice(html.indexOf('const $=id=>'),html.indexOf('const series=['))+';({money,pct})');
 assert.equal(display.money(1e12),'۱ همت');
+const view=vm.runInNewContext(html.slice(html.indexOf('const $=id=>'),html.indexOf('const series=['))+';({money,moneyExact,expanded})');
+assert.equal(view.money(1.23456e12),'~۱٫۲۳ همت');
+view.expanded.main.add(1.23456e12);
+assert.equal(view.money(1.23456e12,'main'),'۱٬۲۳۴٬۵۶۰٬۰۰۰٬۰۰۰');
+assert.equal(view.money(1.23456e12,'chain'),'~۱٫۲۳ همت');
+const axis=vm.runInNewContext(html.slice(html.indexOf('const $=id=>'),html.indexOf('const series=['))+';({axisAmount,expanded})');
+assert.match(axis.axisAmount(5e7),/^۵۰\sمیلیون$/);
+assert.equal(axis.axisAmount(1.23456e12),'۱٫۲۳ همت');
+axis.expanded.main.add(1.23456e12);
+assert.equal(axis.axisAmount(1.23456e12),'۱٫۲۳ همت');
+assert.doesNotMatch(axis.axisAmount(1e30),/\^|×/);
+assert.equal((html.match(/text-anchor="end">\$\{axisAmount\(v\)\}/g)||[]).length,2);
 assert.equal(display.money(1.23e15),'۱٬۲۳۰ همت');
 assert.equal(display.money(1.23e18),'۱٬۲۳۰٬۰۰۰ همت');
 assert.equal(display.money(5e7),'~۵۰٬۰۰۰٬۰۰۰');
