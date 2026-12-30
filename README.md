@@ -4,9 +4,13 @@
 <p><strong>آخرش چند تومن داری؟ باهاش چی می‌تونی بخری؟</strong></p>
 <p>رشد سرمایه و قدرت خریدش رو کنار هم ببین؛ با واریز یا برداشت ماهانه، نرخ سود دلخواه و تورم هر سال.</p>
 <p><a href="https://alikzalikz.github.io/tokab/"><strong>باز کردن پنل آنلاین</strong></a></p>
-<a href="https://alikzalikz.github.io/tokab/docs/media/tokab-demo.mp4"><img src="docs/media/tokab-demo.jpg" width="880" alt="تماشای ویدیوی ۳۰ ثانیه‌ای توکب"></a>
-
 </div>
+
+## دموی ۳۰ ثانیه‌ای توکب
+
+https://github.com/user-attachments/assets/8e95f36d-4c6d-4803-a6db-f00a5cf58b7c
+
+اگر پلیر گیت‌هاب نمایش داده نشد، [ویدیو را مستقیم ببین](https://alikzalikz.github.io/tokab/docs/media/tokab-demo.mp4).
 
 ## چه چیزهایی می‌تونی حساب کنی؟
 
