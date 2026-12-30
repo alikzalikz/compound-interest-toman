@@ -783,6 +783,14 @@ body:has(#benchmarkView[open]){overflow:hidden}
 #benchToolbar button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
 #benchmarkView button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:480px){#benchFields{grid-template-columns:1fr}#benchmarkView .benchEditor{padding:12px}}
+#benchPlot{cursor:crosshair;touch-action:pan-y}#benchTip{max-width:90%;overflow-wrap:anywhere;line-height:1.6}#benchTip span{white-space:normal}
+.exportReport :is(h1,h2,h3,p,label,small,th,td,strong,span){letter-spacing:normal;line-height:1.8;font-family:Vazirmatn,Tahoma,sans-serif}
+.exportReport .exportStat label,.exportReport .exportStat small,.exportReport .exportLegend,.exportReport .exportFooter,.exportReport .exportSetting,.exportReport .exportHelp{font-size:16px}
+.exportReport .exportStat strong{font-size:25px;overflow-wrap:anywhere}.exportReport .exportStat label{overflow-wrap:anywhere;margin-bottom:3px}
+.exportReport .exportStats{grid-template-columns:repeat(4,minmax(0,1fr))}.exportReport .exportTable{font-size:16px;table-layout:fixed}.exportReport .exportTable :is(th,td){white-space:normal;overflow-wrap:anywhere}
+.exportReport .exportTable tr:last-child:not(.benchTotal){background:transparent;color:inherit}.exportReport .exportTable .benchTotal{background:#20332a;color:#89eab5}
+.exportReport .exportChart svg text{font-family:Vazirmatn,Tahoma,sans-serif;font-size:15px;letter-spacing:normal}
+.exportReport .exportCard h3{font-size:20px;margin:0 0 8px;color:var(--mint)}.exportReport .benchExportSettings p{font-size:17px}
 #benchmarkView::backdrop{background:#050a08cc}
 #benchmarkView :is(button,summary,select){min-height:40px}
 #benchmarkView .chartHead{align-items:flex-start}
@@ -806,7 +814,7 @@ body:has(#benchmarkView[open]){overflow:hidden}
 <dialog id="benchmarkView" class="panel" aria-labelledby="benchTitle">
   <div class="chartHead"><div><div class="eyebrow">تومن مرکب</div><h2 id="benchTitle">مقایسهٔ سناریوها</h2></div><div class="toolbar" id="benchToolbar"><button id="benchCompare" type="button">مقایسه</button><button id="benchChain" type="button">ترکیب</button><button type="button" id="benchClose" autofocus>بازگشت به محاسبه</button></div></div>
   <p class="muted benchIntro" id="benchIntro"></p>
-  <div class="toolbar benchActions"><small id="benchCount" class="muted"></small><button id="benchTransfer" type="button">انتقال همه به ترکیب</button></div>
+  <div class="toolbar benchActions"><small id="benchCount" class="muted"></small><button id="benchClear" class="benchDanger" type="button">حذف همه</button><button id="benchTransfer" type="button">انتقال همه به ترکیب</button></div>
   <div id="benchChoices" class="legend benchChoices" aria-label="انتخاب سناریو برای ویرایش"></div>
   <p id="benchEmpty" class="muted" hidden><button id="benchStart" type="button">ساخت اولین سناریو</button></p>
   <div class="benchBody" id="benchBody">
@@ -818,7 +826,7 @@ body:has(#benchmarkView[open]){overflow:hidden}
       <div class="toolbar"><button type="button" class="primary" id="benchCopy">کپی سناریو</button><button type="button" id="benchDelete">حذف</button></div>
     </section>
     <div><section class="panel chart"><div class="chartHead"><div><h3>مسیر رشد سرمایه</h3><small id="benchUnit" class="muted"></small></div><div class="toolbar" id="benchTools"><label class="benchMetric">نمایش<select id="benchMetric"><option value="real">قدرت خرید</option><option value="base">موجودی اسمی</option></select></label></div></div>
-      <svg id="benchPlot" class="plot" xmlns="http://www.w3.org/2000/svg" role="img"></svg>
+      <div class="plotWrap"><svg id="benchPlot" class="plot" xmlns="http://www.w3.org/2000/svg" role="img" tabindex="0" aria-describedby="benchHint"></svg><div id="benchTip" class="tip" hidden></div></div>
       <small id="benchHint">هر خط در پایان مدت خودش تمام می‌شود. برای آزمودن نرخ دیگری، یک کپی بساز و نرخش را عوض کن.</small></section>
       <section class="panel benchResults"><h3>نتایج پایان دوره</h3><small id="benchNote">پایان دوره‌های متفاوت را مستقیم رتبه‌بندی نکن؛ مدت و خالص آورده را هم در نظر بگیر.</small><div class="scroll" tabindex="0" aria-label="جدول نتایج مقایسه"><table><caption class="sr">نتایج پایان دوره به تومان</caption><thead><tr><th scope="col" id="benchHead">سناریو</th><th scope="col">مدت · سال</th><th scope="col">موجودی اسمی</th><th scope="col">قدرت خرید</th><th scope="col" id="benchFlow">خالص آورده</th><th scope="col">سود/زیان اسمی</th></tr></thead><tbody id="benchRows"></tbody></table></div></section>
     </div>
@@ -880,6 +888,18 @@ function comparisonCopies(stages,start){
     compareScenario(copy);
   }
   return copies;
+}
+function chartSamples(items,chain){
+  const points=new Map();
+  items.forEach((item,i)=>item.rows.forEach((row,j)=>{
+    if(chain&&i&&!j)return;
+    if(!points.has(row.year))points.set(row.year,{year:row.year,values:[]});
+    points.get(row.year).values.push({item,row});
+  }));
+  return [...points.values()].sort((a,b)=>a.year-b.year);
+}
+function reportSummary(items,chain){
+  return (chain?items.slice(-1):items).map(item=>item.rows.at(-1));
 }
 function setupComparison(){
   const dialog=$('benchmarkView'), content=$('benchBody'), inputs=$('benchInputs'), plot=$('benchPlot'), editor=$('benchFields');
@@ -990,6 +1010,7 @@ function setupComparison(){
     $('benchEarlier').disabled=selected===0;$('benchLater').disabled=selected>=scenarios.length-1;
     $('benchIncoming').hidden=!chain||!selected;
     if(chain&&selected)$('benchIncoming').textContent=`از مرحلهٔ قبل: ${items[selected]?.rows.length?money(items[selected].rows[0].base)+' تومان':'—'}`;
+    $('benchClear').hidden=!scenarios.length;
     $('benchTransfer').disabled=!items.length||items.some(x=>!x.rows.length);
     $('benchError').hidden=!error;$('benchError').textContent=error;
     $('benchName').toggleAttribute('aria-invalid',!!current()&&!current().name.trim());
@@ -1029,10 +1050,11 @@ function setupComparison(){
   function drawComparison(svg,report=false){
     const metric=$('benchMetric').value, title=seriesTitle[metric];
     $('benchUnit').textContent=title;svg.setAttribute('aria-label',`نمودار مقایسه: ${title}`);
+    if(!report){$('benchTip').hidden=true;inspect=null;}
     const valid=items.filter(x=>x.rows.length);
     if(!valid.length){svg.replaceChildren();return;}
     const end=Math.max(...valid.map(z=>z.rows.at(-1).year));
-    const w=report?900:svg.clientWidth||600,h=report?326:svg.clientHeight||280,left=report?135:w<420?82:108,right=22,bottom=h-38,top=16;
+    const w=report?900:svg.clientWidth||600,h=report?326:svg.clientHeight||280,left=report?135:w<420?82:108,right=22,bottom=h-51,top=16;
     let lo=0,hi=0;
     for(const z of valid)for(const r of z.rows){lo=Math.min(lo,r[metric]);hi=Math.max(hi,r[metric]);}
     if(lo===hi)hi=1;
@@ -1049,7 +1071,7 @@ function setupComparison(){
     for(let t=step;t<end;t+=step)if(x(end)-x(t)>43)ticks.push(t);
     ticks.push(end);
     for(const t of ticks)lines.push(`<text x="${x(t)}" y="${bottom+19}" text-anchor="${t===end?'end':'middle'}">${t&&t<1e-8?sci.format(t):yearText(t)}</text>`);
-    lines.push(`<text x="${(left+w-right)/2}" y="${h-3}" text-anchor="middle">سال</text>`);
+    lines.push(`<text x="${(left+w-right)/2}" y="${h-11}" text-anchor="middle">سال</text>`);
     if(chain){
       const points=valid.flatMap(({rows},i)=>rows.slice(i?1:0).map(r=>`${x(r.year)},${y(r[metric])}`));
       lines.push(`<polyline points="${points.join(' ')}" fill="none" stroke="#e1eee6" stroke-width="5" opacity=".35" stroke-linejoin="round"/>`);
@@ -1059,7 +1081,33 @@ function setupComparison(){
       lines.push(`<polyline points="${rows.map(r=>`${x(r.year)},${y(r[metric])}`).join(' ')}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/><circle cx="${x(last.year)}" cy="${y(last[metric])}" r="3" fill="${color}"/>`);
     }
     svg.innerHTML=lines.join('');
+    if(report)return;
+    const samples=chartSamples(valid,chain), tip=$('benchTip'), marker=document.createElementNS(svg.namespaceURI,'g');
+    svg.append(marker);
+    let position=-1;
+    inspect=(event)=>{
+      if(!event||event.key==='Escape'){position=-1;tip.hidden=true;marker.replaceChildren();return;}
+      if(event.key){
+        if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+        event.preventDefault();
+        position=event.key==='Home'?0:event.key==='End'?samples.length-1:Math.max(0,Math.min(samples.length-1,position+(event.key==='ArrowRight'?1:-1)));
+      }else{
+        const rect=svg.getBoundingClientRect(), target=(event.clientX-rect.left)*w/rect.width;
+        let low=0,high=samples.length-1;
+        while(low<high){const mid=(low+high)>>1;if(x(samples[mid].year)<target)low=mid+1;else high=mid;}
+        position=low&&target-x(samples[low-1].year)<x(samples[low].year)-target?low-1:low;
+      }
+      const {year,values}=samples[position], X=x(year);
+      marker.innerHTML=`<line class="cursor" x1="${X}" x2="${X}" y1="${top}" y2="${bottom}"/>`+values.map(({item,row})=>`<circle cx="${X}" cy="${y(row[metric])}" r="4" fill="${item.color}"/>`).join('');
+      tip.replaceChildren(element('b',year?`سال ${yearText(year)}`:'شروع'),...values.map(({item,row})=>{
+        const line=element('span');line.append(swatch(item.color),document.createTextNode(`${item.scenario.name}: ${money(row[metric])} تومان`));return line;
+      }));
+      tip.hidden=false;tip.style.left=`${Math.max(0,X+12+tip.offsetWidth<=w?X+12:X-tip.offsetWidth-12)}px`;
+    };
   }
+  let inspect;
+  for(const type of ['pointermove','pointerdown','keydown'])plot.addEventListener(type,e=>inspect?.(e));
+  for(const type of ['pointerleave','blur'])plot.addEventListener(type,()=>inspect?.());
   async function exportComparison(kind){
     const file=exportFilename(kind).replace('tokab-',chain?'tokab-chain-':'tokab-benchmark-');menu.open=false;
     if(kind==='csv'){download(comparisonCsv(items,chain),'text/csv;charset=utf-8',file);return;}
@@ -1067,9 +1115,18 @@ function setupComparison(){
     const report=element('section',null,'exportReport');
     try{
       const top=element('div',null,'exportTop');top.append(element('h1',chain?'گزارش ترکیب توکب':'گزارش مقایسهٔ توکب'),element('div',new Intl.DateTimeFormat('fa-IR').format(new Date()),'exportMeta'));
+      const stats=element('div',null,'exportStats');
+      const summary=reportSummary(items,chain);
+      stats.style.gridTemplateColumns=`repeat(${chain?4:Math.min(4,items.length)},minmax(0,1fr))`;
+      const cards=chain?[[ 'موجودی نهایی اسمی','base'],['قدرت خرید نهایی','real'],['خالص آورده','paid'],['سود یا زیان اسمی','profit']].map(([label,key])=>[label,summary[0][key],key==='real'?'به تومان امروز':'تومان']):summary.map((row,i)=>[items[i].scenario.name,row[$('benchMetric').value],`${yearText(row.year)} سال · ${seriesTitle[$('benchMetric').value]}`,items[i].color]);
+      for(const [label,value,unit,color] of cards){
+        const card=element('div',null,'exportStat'), heading=element('label',label);
+        if(color)heading.prepend(swatch(color));
+        card.append(heading,element('strong',money(value)),element('small',unit));stats.append(card);
+      }
       const chart=element('div',null,'exportCard exportChart'), legend=element('div',null,'exportLegend');
       for(const {scenario,color} of items){const label=element('span');label.append(swatch(color),document.createTextNode(scenario.name.trim()));legend.append(label);}
-      const svg=plot.cloneNode(false);svg.removeAttribute('id');drawComparison(svg,true);
+      const svg=plot.cloneNode(false);svg.removeAttribute('aria-describedby');svg.removeAttribute('tabindex');svg.removeAttribute('id');drawComparison(svg,true);
       chart.append(element('h2',seriesTitle[$('benchMetric').value]),legend,svg);
       const results=element('div',null,'exportCard'), table=$('benchRows').closest('table').cloneNode(true);
       table.tBodies[0].removeAttribute('id');table.className='exportTable';
@@ -1089,10 +1146,10 @@ function setupComparison(){
         }
         summaries.append(box);
       }
-      report.append(top,chart,results,element('h2','خلاصهٔ تنظیمات'),summaries,element('p',chain?'موجودی اسمی منتقل می‌شود. قدرت خرید به تومان امروز است. مالیات و کارمزد لحاظ نشده‌اند.':'هر خط در پایان مدت خودش تمام می‌شود. مالیات و کارمزد لحاظ نشده‌اند.','exportFooter'));
+      report.append(top,stats,chart,results,element('h2','خلاصهٔ تنظیمات'),summaries,element('p',chain?'موجودی اسمی منتقل می‌شود. قدرت خرید به تومان امروز است. مالیات و کارمزد لحاظ نشده‌اند.':'هر خط در پایان مدت خودش تمام می‌شود. مالیات و کارمزد لحاظ نشده‌اند.','exportFooter'));
       document.body.append(report);
       await document.fonts.ready;
-      const canvas=await html2canvas(report,{backgroundColor:'#101614',scale:1.35,logging:false,windowWidth:1400,windowHeight:report.scrollHeight});
+      const canvas=await html2canvas(report,{backgroundColor:'#101614',scale:2,logging:false,windowWidth:1400,windowHeight:report.scrollHeight});
       if(kind==='pdf'){
         const {width,height}=canvas,s=Math.min(.75,14400/Math.max(width,height)),w=width*s,h=height*s;
         const pdf=new window.jspdf.jsPDF({orientation:w>h?'landscape':'portrait',unit:'pt',format:[w,h],compress:true});
@@ -1114,6 +1171,7 @@ function setupComparison(){
     $('benchTitle').textContent=chain?'ترکیب سناریوها':'مقایسهٔ سناریوها';
     $('benchIntro').textContent=chain?'موجودی اسمی هر مرحله، سرمایهٔ مرحلهٔ بعد است. تورم از شروع زنجیره حساب می‌شود؛ واریزها و رشد سالانه از ابتدای هر مرحله.':'برای دیدن اثر یک تغییر، سناریو را کپی کن و فقط همان ورودی را عوض کن. سناریوها در همین مرورگر ذخیره می‌شوند.';
     $('benchHint').textContent=chain?'هر رنگ یک مرحله است. نقطه‌ها پایان مراحل را نشان می‌دهند.':'هر خط در پایان مدت خودش تمام می‌شود.';
+    $('benchHint').textContent+=' برای دیدن مقدار هر سال، نشانگر را روی نمودار ببر یا از کلیدهای جهت استفاده کن.';
     $('benchNote').textContent=chain?'در هر مرحله فقط خالص واریز یا برداشت همان مرحله آمده. ردیف کل، سرمایهٔ شروع را هم یک‌بار حساب می‌کند.':'مدت و خالص آورده را هم در نظر بگیر؛ پایان دوره‌های متفاوت را مستقیم رتبه‌بندی نکن.';
     $('benchHead').textContent=chain?'مرحله':'سناریو';$('benchFlow').textContent=chain?'خالص جریان / آوردهٔ کل':'خالص آورده';
     $('benchEditTitle').textContent=chain?'ویرایش مرحله':'ویرایش سناریو';$('benchCopy').textContent=chain?'کپی مرحله':'کپی سناریو';
@@ -1142,6 +1200,12 @@ function setupComparison(){
   }
   $('benchStart').onclick=()=>{const first=snapshot();start=first.fields.principal;add(first);};
   $('benchCopy').onclick=()=>add(structuredClone(current()));
+  $('benchClear').onclick=()=>{
+    const label=chain?'همهٔ مراحل':'همهٔ سناریوها';
+    ask(`حذف ${label}؟`,`${yearText(scenarios.length)} ${chain?'مرحلهٔ ترکیب':'سناریوی مقایسه'} حذف می‌شود. این کار قابل بازگشت نیست. ${chain?'مقایسه':'ترکیب'} و محاسبهٔ اصلی تغییر نمی‌کنند.`,[['حذف همه',()=>{
+      scenarios=[];start='';select(0);$('benchStart').focus();
+    },'benchDanger']]);
+  };
   $('benchDelete').onclick=()=>ask(chain?'حذف مرحله؟':'حذف سناریو؟',`«${current().name}» حذف می‌شود. این کار قابل بازگشت نیست.`,[['حذف',()=>{
     scenarios.splice(selected,1);select(Math.max(0,Math.min(selected,scenarios.length-1)));
     ($('benchChoices').children[selected]||$('benchStart')).focus();
