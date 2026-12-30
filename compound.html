@@ -445,7 +445,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 <label class="field">مدت سرمایه‌گذاری <span class="muted">· سال</span><input id="years" inputmode="decimal" dir="ltr" value="۱۰" aria-describedby="yearsHelp"><small id="yearsHelp">سال اعشاری هم پذیرفته می‌شود؛ مثلاً ۲٫۵.</small></label></fieldset>
 <fieldset><legend>بازده و مرکب‌شدن</legend>
 <label class="field">نرخ سود اسمی سالانه <span class="muted">· درصد</span><input id="rate" inputmode="text" dir="ltr" value="۲۵" aria-describedby="rateHelp"><small id="rateHelp">مثبت، صفر یا منفی؛ بدون سقف ۱۰۰٪ و بدون کف.</small></label>
-<label class="field">دامنهٔ نرخ <span class="muted">· واحد درصد</span><input id="delta" inputmode="decimal" dir="ltr" value="۵" aria-describedby="deltaHelp"><small id="deltaHelp">مثلاً نرخ ۲۵ و دامنه ۵، نرخ‌های ۲۰ و ۳۰ را هم نشان می‌دهد. صفر یعنی بدون سناریو.</small></label>
+<label class="field">فاصلهٔ نرخ سناریوها <span class="muted">· واحد درصد</span><input id="delta" inputmode="decimal" dir="ltr" value="۵" aria-describedby="deltaHelp"><small id="deltaHelp">این مقدار از نرخ پایه کم و به آن اضافه می‌شود. مثلاً با نرخ پایهٔ ۲۵٪ و فاصلهٔ ۵ واحد درصد، نرخ بدبینانه ۲۰٪ و نرخ خوش‌بینانه ۳۰٪ است. صفر یعنی فقط نرخ پایه.</small></label>
 <label class="field">سود هر چند وقت به سرمایه اضافه شود؟<select id="frequency" aria-describedby="frequencyHelp"><option value="1" selected>سالانه · ۱ بار در سال</option><option value="2">شش‌ماهه · ۲ بار در سال</option><option value="4">فصلی · ۴ بار در سال</option><option value="12">ماهانه · ۱۲ بار در سال</option><option value="365">روزانه · ۳۶۵ بار در سال</option></select><small id="frequencyHelp">سود هر دوره روی موجودی می‌ماند و در دورهٔ بعد خودش هم سود می‌گیرد. این گزینه زمان واریز یا برداشت را تغییر نمی‌دهد.</small></label>
 <div class="compoundSummary" aria-label="خلاصهٔ نرخ مرکب"><small>نرخ هر دوره <strong id="periodRate"></strong></small><small>بازده مؤثر یک سال <strong id="effectiveRate"></strong></small><small>بدون واریز، برداشت یا تعدیل تورم</small></div>
 <small id="rateSplit" class="split"></small>
@@ -478,7 +478,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 <h3>پنل چطور پول را جلو می‌برد؟</h3>
 <p><b>سود روی سود:</b> سود هر دوره در سرمایه می‌ماند؛ دورهٔ بعد روی اصل پول و سود قبلی محاسبه می‌شود. مثلاً ۲۴٪ نرخ <em>اسمی</em> با مرکب‌شدن ماهانه یعنی هر ماه ۲٪؛ بازده کل سال بیشتر از ۲۴٪ می‌شود. اگر ورودی‌ات خودش بازده مؤثر یک سال است، «سالانه» را انتخاب کن تا دوباره مرکب نشود.</p>
 <p><b>واریز و برداشت:</b> پایان هر ماه کامل ثبت می‌شوند، حتی اگر دورهٔ مرکب‌شدن سالانه باشد. واریز جدید فقط برای زمان باقی‌مانده سود می‌گیرد. اگر ماهی ۱۰ میلیون واریز کنی و رشد سالانه را ۲۰٪ بگذاری، سال دوم ماهی ۱۲ میلیون و سال سوم ماهی ۱۴٫۴ میلیون می‌شود. برای برداشت، عدد ماهانه را منفی بزن؛ رشد مثبت یعنی مبلغ بیشتری برداشت می‌کنی.</p>
-<p><b>تورم و سناریوها:</b> پنل اثر تورم هر سال را روی قیمت‌های سال قبل حساب می‌کند و قدرت خرید را به تومان امروز برمی‌گرداند. در سال ناقص، فقط به‌اندازهٔ زمان سپری‌شده تورم لحاظ می‌شود. خط‌های نرخ پایین‌تر و بالاتر هم نشان می‌دهند اگر نرخ سود به‌اندازهٔ دامنه‌ای که وارد کردی تغییر کند، چه اتفاقی می‌افتد؛ این‌ها پیش‌بینی یا تضمین نیستند.</p>
+<p><b>تورم و سناریوها:</b> پنل اثر تورم هر سال را روی قیمت‌های سال قبل حساب می‌کند و قدرت خرید را به تومان امروز برمی‌گرداند. در سال ناقص، فقط به‌اندازهٔ زمان سپری‌شده تورم لحاظ می‌شود. خط‌های سناریوی بدبینانه‌تر و خوش‌بینانه‌تر نشان می‌دهند اگر نرخ سود از نرخ پایه کمتر یا بیشتر شود، چه اتفاقی می‌افتد؛ این‌ها پیش‌بینی یا تضمین نیستند.</p>
 <h3>قبل از نتیجه‌گیری</h3>
 <p>مالیات و کارمزد حساب نشده‌اند. مدل جلوی برداشت بیشتر از موجودی را نمی‌گیرد و نرخ‌های بسیار منفی ممکن است خروجی‌های غیرمعمول بدهند؛ این‌ها رفتار واقعی یک حساب بانکی نیستند. اعداد نمایشی گرد می‌شوند؛ CSV اعداد را بدون این گردکردن می‌دهد. <a href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator" rel="noopener" target="_blank">مرجع امکانات: Investor.gov</a></p>
 </div></details>
@@ -522,9 +522,9 @@ const english={
   "بازده و مرکب‌شدن":"Return and compounding",
   "نرخ سود اسمی سالانه":"Nominal annual return",
   "مثبت، صفر یا منفی؛ بدون سقف ۱۰۰٪ و بدون کف.":"Positive, zero, or negative. Returns can exceed 100%.",
-  "دامنهٔ نرخ":"Rate range",
+  "فاصلهٔ نرخ سناریوها":"Scenario rate adjustment",
   "· واحد درصد":"· percentage points",
-  "مثلاً نرخ ۲۵ و دامنه ۵، نرخ‌های ۲۰ و ۳۰ را هم نشان می‌دهد. صفر یعنی بدون سناریو.":"At a rate of 25 and a range of 5, the chart also shows 20 and 30. Zero hides the extra scenarios.",
+  "این مقدار از نرخ پایه کم و به آن اضافه می‌شود. مثلاً با نرخ پایهٔ ۲۵٪ و فاصلهٔ ۵ واحد درصد، نرخ بدبینانه ۲۰٪ و نرخ خوش‌بینانه ۳۰٪ است. صفر یعنی فقط نرخ پایه.":"Subtract this amount from the base rate for the pessimistic scenario and add it for the optimistic scenario. For example, a 25% base rate and a 5 percentage point adjustment give 20% and 30%. Enter 0 to show only the base rate.",
   "سود هر چند وقت به سرمایه اضافه شود؟":"How often is interest added to the balance?",
   "سالانه · ۱ بار در سال":"Annually · once a year",
   "شش‌ماهه · ۲ بار در سال":"Semiannually · twice a year",
@@ -589,7 +589,7 @@ const english={
   "واریز و برداشت:":"Deposits and withdrawals:",
   "پایان هر ماه کامل ثبت می‌شوند، حتی اگر دورهٔ مرکب‌شدن سالانه باشد. واریز جدید فقط برای زمان باقی‌مانده سود می‌گیرد. اگر ماهی ۱۰ میلیون واریز کنی و رشد سالانه را ۲۰٪ بگذاری، سال دوم ماهی ۱۲ میلیون و سال سوم ماهی ۱۴٫۴ میلیون می‌شود. برای برداشت، عدد ماهانه را منفی بزن؛ رشد مثبت یعنی مبلغ بیشتری برداشت می‌کنی.":"Cash flows post at the end of each complete month, even with annual compounding. New deposits earn interest only for the time remaining. At 20% annual growth, a 10 million monthly deposit rises to 12 million in year two and 14.4 million in year three. Enter a negative monthly amount for withdrawals; positive growth increases the amount withdrawn.",
   "تورم و سناریوها:":"Inflation and scenarios:",
-  "پنل اثر تورم هر سال را روی قیمت‌های سال قبل حساب می‌کند و قدرت خرید را به تومان امروز برمی‌گرداند. در سال ناقص، فقط به‌اندازهٔ زمان سپری‌شده تورم لحاظ می‌شود. خط‌های نرخ پایین‌تر و بالاتر هم نشان می‌دهند اگر نرخ سود به‌اندازهٔ دامنه‌ای که وارد کردی تغییر کند، چه اتفاقی می‌افتد؛ این‌ها پیش‌بینی یا تضمین نیستند.":"Each year's inflation builds on the previous year's prices. Purchasing power is expressed in today's {unit}. Partial years use inflation for the elapsed time. The lower and higher lines show what happens when the return moves by the rate range. They are not forecasts or guarantees.",
+  "پنل اثر تورم هر سال را روی قیمت‌های سال قبل حساب می‌کند و قدرت خرید را به تومان امروز برمی‌گرداند. در سال ناقص، فقط به‌اندازهٔ زمان سپری‌شده تورم لحاظ می‌شود. خط‌های سناریوی بدبینانه‌تر و خوش‌بینانه‌تر نشان می‌دهند اگر نرخ سود از نرخ پایه کمتر یا بیشتر شود، چه اتفاقی می‌افتد؛ این‌ها پیش‌بینی یا تضمین نیستند.":"Each year's inflation builds on the previous year's prices. Purchasing power is expressed in today's {unit}. Partial years use inflation for the elapsed time. The pessimistic and optimistic scenarios show what happens when the return is below or above the base rate. They are not forecasts or guarantees.",
   "قبل از نتیجه‌گیری":"Before drawing conclusions",
   "مالیات و کارمزد حساب نشده‌اند. مدل جلوی برداشت بیشتر از موجودی را نمی‌گیرد و نرخ‌های بسیار منفی ممکن است خروجی‌های غیرمعمول بدهند؛ این‌ها رفتار واقعی یک حساب بانکی نیستند. اعداد نمایشی گرد می‌شوند؛ CSV اعداد را بدون این گردکردن می‌دهد.":"Taxes and fees are excluded. The model allows withdrawals larger than the balance, and very negative returns can produce unusual results. Displayed amounts are rounded; CSV retains raw numbers.",
   "مرجع امکانات: Investor.gov":"Feature reference: Investor.gov",
@@ -630,8 +630,8 @@ const english={
   "ورودی‌های محاسبه معتبر نیستند.":"The calculation inputs are invalid.",
   "نتیجه از ظرفیت عددی مرورگر خارج است.":"The result is outside the browser's numeric range.",
   "شاخص تجمعی تورم از ظرفیت عددی مرورگر خارج است.":"Cumulative inflation is outside the browser's numeric range.",
-  "نرخ پایین‌تر":"Lower return",
-  "نرخ بالاتر":"Higher return",
+  "سناریوی بدبینانه‌تر":"More pessimistic scenario",
+  "سناریوی خوش‌بینانه‌تر":"More optimistic scenario",
   " (بیشتر از صفر تا هزار سال)":" (over zero and up to 1,000 years)",
   " (صفر یا بیشتر)":" (zero or more)",
   " (بیشتر از منفی ۱۰۰٪)":" (above −100%)",
@@ -658,7 +658,6 @@ const english={
   "واریز/برداشت ماهانه":"Monthly deposit/withdrawal",
   "رشد سالانه جریان نقدی":"Annual change in monthly cash flow",
   " سال":" years",
-  "دامنه سناریو":"Scenario range",
   " واحد درصد":" percentage points",
   "مرکب‌شدن":"Compounding",
   "تورم":"Inflation",
@@ -868,7 +867,7 @@ const axisAmount=v=>{
   return scale?`${axisDecimal(v/scale[0])}${scale[1]}`:axisDecimal(v);
 };
 const yearText=decimal, pct=v=>`${Math.abs(v)>=1e12?sci.format(v):decimal(v)}${tr('٪','%')}`;
-const series=[['base','موجودی اسمی','#89eab5'],['real','قدرت خرید','#f5ce87'],['paid','خالص آورده','#aebfb7'],['low','نرخ پایین‌تر','#9fbcff'],['high','نرخ بالاتر','#eca9cb']];
+const series=[['base','موجودی اسمی','#89eab5'],['real','قدرت خرید','#f5ce87'],['paid','خالص آورده','#aebfb7'],['low','سناریوی بدبینانه‌تر','#9fbcff'],['high','سناریوی خوش‌بینانه‌تر','#eca9cb']];
 const settings=$('settings'), manualValues=new Map(), muted=new Set();
 const storageKey='tokab:settings:v1', previousStorageKey='compound-panel:settings:v1';
 const savedFields=['principal','monthly','cashGrowth','years','rate','delta','frequency','mode','fixed'];
@@ -941,7 +940,7 @@ function update(){
   try{
     const years=read('years',msg('مدت سرمایه‌گذاری'),{min:0,max:1000,exclusive:true});
     const rates=$('mode').value==='manual'?Array.from({length:Math.ceil(years)},(_,i)=>read(`yearRate${i}`,msg("تورم سال ¤", yearText(i+1)),{min:-100,exclusive:true})):Array(Math.ceil(years)).fill(read('fixed',msg('تورم سالانه'),{min:-100,exclusive:true}));
-    const r=read('rate',msg('نرخ سود سالانه')), d=read('delta',msg('دامنهٔ نرخ'),{optional:true,min:0}), g=read('cashGrowth',msg('رشد سالانهٔ واریز/برداشت'),{optional:true,min:-100,exclusive:true});
+    const r=read('rate',msg('نرخ سود سالانه')), d=read('delta',msg('فاصلهٔ نرخ سناریوها'),{optional:true,min:0}), g=read('cashGrowth',msg('رشد سالانهٔ واریز/برداشت'),{optional:true,min:-100,exclusive:true});
     rows=model(read('principal',msg('سرمایه اولیه'),{min:0}),read('monthly',msg('واریز ماهانه'),{optional:true}),years,r,d,Number($('frequency').value),rates,g);
     const end=rows.at(-1);
     for(const [id,key] of [['nominal','base'],['real','real'],['paid','paid'],['profit','profit']])setMoney($(id),end[key]);
@@ -1021,7 +1020,7 @@ $('csv').onclick=()=>download('\ufeff'+columns.map(([key,label])=>['year','infla
 function buildExportReport(){
   const report=document.createElement('section');report.className='exportReport';report.dir=document.documentElement.dir;document.body.append(report);
   const val=id=>['principal','monthly'].includes(id)?money(parse($(id).value||'0')):$(id)?.value||'—';
-  const settingsRows=[[msg('سرمایه اولیه'),val('principal')+msg(' تومان')],[msg('واریز/برداشت ماهانه'),val('monthly')+msg(' تومان')],[msg('رشد سالانه جریان نقدی'),pct(parse($('cashGrowth').value||'0'))],[msg('مدت سرمایه‌گذاری'),val('years')+msg(' سال')],[msg('نرخ سود سالانه'),pct(parse($('rate').value))],[msg('دامنه سناریو'),val('delta')+msg(' واحد درصد')],[msg('مرکب‌شدن'),$('frequency')?.selectedOptions[0]?.textContent||'—'],[msg('تورم'),$('mode')?.value==='manual'?msg('دستی سال‌به‌سال'):`${pct(parse($('fixed').value))} ${tr('ثابت','constant')}`]];
+  const settingsRows=[[msg('سرمایه اولیه'),val('principal')+msg(' تومان')],[msg('واریز/برداشت ماهانه'),val('monthly')+msg(' تومان')],[msg('رشد سالانه جریان نقدی'),pct(parse($('cashGrowth').value||'0'))],[msg('مدت سرمایه‌گذاری'),val('years')+msg(' سال')],[msg('نرخ سود سالانه'),pct(parse($('rate').value))],[msg('فاصلهٔ نرخ سناریوها'),val('delta')+msg(' واحد درصد')],[msg('مرکب‌شدن'),$('frequency')?.selectedOptions[0]?.textContent||'—'],[msg('تورم'),$('mode')?.value==='manual'?msg('دستی سال‌به‌سال'):`${pct(parse($('fixed').value))} ${tr('ثابت','constant')}`]];
   const statRows=[[msg('موجودی نهایی اسمی'),val('nominal')],[msg('قدرت خرید نهایی'),val('real'),todayUnit()],[msg('خالص آورده'),val('paid')],[msg('سود یا زیان اسمی'),val('profit')]];
   const table=$('tableBody')?.closest('table');
   report.innerHTML=`<div class="exportTop"><div><div class="eyebrow">${brandLine()}</div><h1>${reportTitle()}</h1><p>${msg('رشد سرمایه، قدرت خرید و سناریوهای بازده')}</p></div><div class="exportMeta">${$('span')?.textContent||''}<br>${msg('تاریخ تولید:')} ${new Intl.DateTimeFormat(localeTag()).format(new Date())}</div></div><div class="exportStats">${statRows.map(x=>`<div class="exportStat"><label>${x[0]}</label><strong>${x[1]}</strong><small>${x[2]||unit()}</small></div>`).join('')}</div><div class="exportGrid"><aside class="exportCard"><h2>${msg('تنظیمات')}</h2><div class="exportSettings">${settingsRows.map(x=>`<div class="exportSetting"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div><div class="exportFooter">${msg('مالیات و کارمزد در این مدل لحاظ نشده‌اند.')}</div></aside><div><div class="exportCard exportChart"><h2>${msg('مسیر رشد سرمایه')}</h2><div class="exportLegend">${activeSeries.filter(([key])=>!muted.has(key)).map(([key,label,color])=>`<span><i style="background:${key==='paid'?`repeating-linear-gradient(90deg,${color} 0 5px,transparent 5px 8px)`:color}"></i>${label}</span>`).join('')}</div>${$('plot')?.outerHTML||''}</div><div class="exportCard"><h2>${msg('جدول سال‌به‌سال')}</h2>${table?table.outerHTML.replace('<table','<table class="exportTable"'):`<p>${msg('جدول در دسترس نیست.')}</p>`}</div></div></div><div class="exportCard exportHelp"><h2>${msg('توضیح')}</h2><p>${msg('موجودی اسمی ارزش محاسبه‌شده در پایان دوره است. قدرت خرید، ارزش همان موجودی را با تعدیل تورم به تومان امروز نشان می‌دهد.')}</p><p>${msg('خالص آورده شامل سرمایه اولیه و جریان‌های نقدی ثبت‌شده است؛ سود یا زیان اسمی اختلاف موجودی نهایی با خالص آورده است.')}</p></div><div class="exportFooter">${tr('گزارش تولیدشده توسط','Generated by')} ${brand()} · ${brandLine()} · GitHub: alikzalikz</div>`;

@@ -20,6 +20,11 @@ assert.ok(!html.includes('id="svgDownload"'),'SVG export should be removed');
 assert.ok(html.includes('id="pngDownload"')&&html.includes('id="pdfDownload"'),'PNG and PDF exports must exist');
 const code=localeScript[1]+html.match(/<script id="engine">([\s\S]*?)<\/script>/)[1];
 const displayCode=html.slice(html.indexOf('const $=id=>'),html.indexOf('const series=['));
+const copy=vm.runInNewContext(localeScript[1]+html.match(/const series=\[.*\];/)[0]+';({setLocale,msg,series})');
+for(const [lang,expected] of [['fa',['سناریوی بدبینانه‌تر','سناریوی خوش‌بینانه‌تر']],['en',['More pessimistic scenario','More optimistic scenario']]]){
+  copy.setLocale(lang);
+  assert.deepEqual(Array.from(copy.series.filter(([key])=>['low','high'].includes(key)),([,label])=>copy.msg(label)),expected);
+}
 const display=vm.runInNewContext(code+displayCode+';({money,pct})');
 const dollars=vm.runInNewContext(code+displayCode+';setLocale("en","USD");({money,axisAmount,formatEntry,parse,exportFilename,expanded,setLocale,moneyHtml})');
 assert.equal(dollars.money(1.23456e12),'~1.23T');
